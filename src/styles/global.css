@@ -51,6 +51,7 @@
   --ink: #14201c;
   --muted: #4f5f59;
   --accent: #0b5d4b;
+  --accent-hover: color-mix(in srgb, var(--accent) 60%, var(--ink));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -61,6 +62,7 @@
     --ink: #e4ebe8;
     --muted: #9dada6;
     --accent: #74cbb0;
+    --accent-hover: color-mix(in srgb, var(--accent) 55%, var(--ink));
   }
 }
 
@@ -71,6 +73,7 @@
   --ink: #e4ebe8;
   --muted: #9dada6;
   --accent: #74cbb0;
+  --accent-hover: color-mix(in srgb, var(--accent) 55%, var(--ink));
 }
 
 @theme inline {
@@ -126,14 +129,19 @@
     font-size: 1.2rem;
     font-weight: 600;
   }
+  /* Liens sans soulignement : couleur d'accent, graisse plus forte et changement de couleur au survol.
+     Le soulignement n'existe que dans l'en-tête (voir SiteHeader.astro). */
   a {
     color: var(--accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration: none;
   }
-  a:hover {
-    text-decoration-thickness: 2px;
+  :is(main, footer) a,
+  summary {
+    font-weight: 600;
+  }
+  a:hover,
+  summary:hover {
+    color: var(--accent-hover);
   }
   :focus-visible {
     outline: 3px solid var(--accent);
@@ -203,9 +211,13 @@
     color: var(--accent);
     background: transparent;
   }
-  .btn:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+  .btn-solid:hover {
+    color: var(--bg);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-outline:hover {
+    border-color: var(--accent-hover);
   }
   .tag-list {
     display: flex;
