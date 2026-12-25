@@ -6,6 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Static personal portfolio site for Leonel Gamvou Tak-lai (MSc CS, UQAC; AI/ML V&V). Plain HTML + one shared CSS file — no build step, package manager, linter, or tests. To preview, open `index.html` in a browser (or serve the folder, e.g. `python -m http.server`). Deployment is GitHub Pages from the `main` branch (see README.md).
 
+## Commands
+
+- `npm ci` then `npx playwright install chromium` — one-time setup.
+- `npm test` — runs `lint:html` then `test:e2e`.
+- `npm run lint:html` — html-validate on `*.html` (rules in `.htmlvalidate.json`, `recommended` preset).
+- `npm run test:e2e` — Playwright (`playwright.config.js`, tests in `tests/`). It starts `http-server` on 127.0.0.1:8080 itself and runs each page in `desktop` and `mobile` projects, checking: HTTP 200, no console/page errors, no broken `<img>`, no broken internal links. External requests (Google Fonts) are stubbed.
+- Single test: `npx playwright test -g projects --project=mobile`.
+- CI: `.github/workflows/test.yml` runs `npm test` on every pull request. When adding a page, add its name to the `pages` array in `tests/pages.spec.js`.
+
 ## Architecture
 
 - Five pages, each a standalone HTML file: `index.html` (About), `publications.html`, `projects.html`, `education.html`, `experience.html`.

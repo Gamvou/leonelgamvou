@@ -1,0 +1,16 @@
+{
+  "name": "leonel-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio site",
+  "scripts": {
+    "lint:html": "html-validate *.html",
+    "test:e2e": "playwright test",
+    "test": "npm run lint:html && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "html-validate": "^11.30.0",
+    "http-server": "^14.1.1"
+  }
+}
