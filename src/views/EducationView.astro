@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import OrgLogo from '../components/OrgLogo.astro';
 import type { Locale } from '../i18n/routes';
 import { byStartDesc, inLocale, pageCopy, typo } from '../lib/content';
 
@@ -20,11 +21,14 @@ const entries = (await inLocale('education', locale)).sort(byStartDesc);
     {
       entries.map((entry) => (
         <li class="rule-top py-7 first:border-t-0 first:pt-0">
-          <article>
-            <h2 class="max-w-[34ch] text-[1.3rem]">{t(entry.data.degree)}</h2>
-            <p class="mt-1">{t(entry.data.school)}</p>
-            <p class="mt-1 muted">{t([entry.data.place, entry.data.period].join(' · '))}</p>
-            {entry.data.note && <p class="prose-serif mt-2">{t(entry.data.note)}</p>}
+          <article class="has-logo">
+            <div class="has-logo-slot">{entry.data.logo && <OrgLogo name={entry.data.logo} alt={entry.data.logoAlt ?? ''} />}</div>
+            <div>
+              <h2 class="max-w-[34ch] text-[1.3rem]">{t(entry.data.degree)}</h2>
+              <p class="mt-1">{t(entry.data.school)}</p>
+              <p class="mt-1 muted">{t([entry.data.place, entry.data.period].join(' · '))}</p>
+              {entry.data.note && <p class="prose-serif mt-2">{t(entry.data.note)}</p>}
+            </div>
           </article>
         </li>
       ))

@@ -2,9 +2,14 @@
 import { Image } from 'astro:assets';
 import africanUnion from '../assets/logos/orgs/african-union.png';
 import lif from '../assets/logos/orgs/lif.png';
+import uqac from '../assets/logos/orgs/uqac.svg';
+import pausti from '../assets/logos/orgs/pausti.png';
+import ngaoundere from '../assets/logos/orgs/ngaoundere.png';
+
+export type OrgLogoName = 'african-union' | 'lif' | 'uqac' | 'pausti' | 'ngaoundere';
 
 interface Props {
-  name: 'african-union' | 'lif';
+  name: OrgLogoName;
   alt: string;
 }
 
@@ -12,15 +17,25 @@ interface Props {
 const logos = {
   'african-union': { image: africanUnion, tile: 'light' },
   lif: { image: lif, tile: 'dark' },
+  uqac: { image: uqac, tile: 'light' },
+  pausti: { image: pausti, tile: 'light' },
+  ngaoundere: { image: ngaoundere, tile: 'light' },
 } as const;
 const { name, alt } = Astro.props;
 const { image, tile } = logos[name];
 const height = 40;
 const width = Math.round((image.width / image.height) * height);
+const isSvg = image.format === 'svg';
 ---
 
 <span class="org-logo" data-tile={tile}>
-  <Image src={image} alt={alt} height={height} width={width} densities={[1, 2]} format="png" loading="lazy" />
+  {
+    isSvg ? (
+      <img src={image.src} alt={alt} height={height} width={width} loading="lazy" decoding="async" />
+    ) : (
+      <Image src={image} alt={alt} height={height} width={width} densities={[1, 2]} format="png" loading="lazy" />
+    )
+  }
 </span>
 
 <style>

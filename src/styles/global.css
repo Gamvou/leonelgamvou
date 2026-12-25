@@ -214,6 +214,24 @@
     color: var(--muted);
     font-size: 0.9rem;
   }
+  /* Ligne « logo + texte » partagée par Distinctions et Formation. La colonne du logo est réservée
+     même sans logo, pour que les titres restent alignés d'une entrée à l'autre. */
+  .has-logo {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .has-logo-slot:empty {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .has-logo {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+    .has-logo-slot:empty {
+      display: block;
+    }
+  }
   .js-only {
     display: none;
   }
