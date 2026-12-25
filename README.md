@@ -1,68 +1,51 @@
-# My Portfolio — Deployment Guide
+# Leonel Gamvou Tak-lai — Portfolio
 
-## Files included
-- `index.html` — About / home page
-- `publications.html` — Research papers
-- `projects.html` — AI/ML and web projects
-- `education.html` — Academic background
-- `experience.html` — Internships and work
-- `style.css` — Shared stylesheet (do not rename)
+Personal portfolio site of Leonel Gamvou Tak-lai, MSc Computer Science student at UQAC (Chicoutimi, Québec, Canada). His research covers trustworthy AI, verification & validation of AI/ML systems, and software testing.
 
-## How to customise
+It is a static site: plain HTML plus one shared stylesheet, with no build step and no runtime dependencies. Fonts load from Google Fonts.
 
-### 1. Replace placeholder text
-Search for these strings and replace with your real info:
-- `Your Full Name` → your name (e.g. Jean-Paul Nguemo)
-- `Your Name` → short name for browser tab
-- `YN` → your initials (logo + photo placeholder)
-- `yourusername` → your GitHub / LinkedIn username
-- `your@email.com` → your real email
-- `2025 — 2027 (expected)` → update years as needed
+## Pages
 
-### 2. Add your profile photo
-Replace the `<div class="photo-placeholder">` with:
-```html
-<img class="profile-photo" src="data/photo.jpg" alt="Your Name">
-```
-Create a `data/` folder and put your photo there (square crop, at least 200×200px).
+| File | Content |
+|------|---------|
+| `index.html` | About, research interests, recent news |
+| `publications.html` | Research papers (with slides PDF for the VERIFAI workshop talk) |
+| `projects.html` | Web platforms (Norlease, student housing and internship management) and AI/ML or testing projects |
+| `education.html` | Academic background |
+| `experience.html` | Internships and professional experience |
+| `style.css` | Shared stylesheet (design tokens in `:root`). Don't rename: every page links to it. |
 
-### 3. Add company logos (Experience page)
-Create `data/logos/` and add PNG logos (transparent background, ~100×100px).
-Replace the text placeholder like `C1` with:
-```html
-<img src="data/logos/company.png" alt="Company Name">
+Images (`logo.jpg`, `leonel.JPG`, `*_logo.*`) and `Gamvou_Presentation_Workshop_VERIFAI.pdf` sit in the repo root and are referenced by relative path.
+
+Each page repeats the `<head>` block, the nav bar and the small inline script for the mobile nav toggle. When you change any of these, change all five pages. The `active` class on the nav link must match the page.
+
+## Preview locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python -m http.server
 ```
 
-### 4. Fill in your real content
-- Publications: replace the sample entries with your actual papers
-- Projects: describe your real projects with GitHub links
-- Experience: list your actual internships, most recent first
+## Tests
 
----
+Setup (once):
 
-## Deploy on GitHub Pages (free)
+```sh
+npm ci
+npx playwright install chromium
+```
 
-1. Create a GitHub account if you don't have one
-2. Create a new repository named exactly: `yourusername.github.io`
-   (replace `yourusername` with your GitHub username)
-3. Upload all these files to the repository
-4. Go to Settings → Pages → Source: `main` branch → Save
-5. Your site will be live at: `https://yourusername.github.io`
+```sh
+npm test            # lint:html, then test:e2e
+npm run lint:html   # html-validate on *.html (rules in .htmlvalidate.json)
+npm run test:e2e    # Playwright, desktop and mobile projects
+```
 
-That's it — no hosting cost, no server needed. GitHub Pages is free for public repos.
+The Playwright suite (`tests/pages.spec.js`) starts `http-server` on `127.0.0.1:8080`. For each page it checks for HTTP 200, no console or page errors, no broken images and no broken internal links. Google Fonts requests are stubbed. When you add a page, add its file name to the `pages` array in that spec.
 
----
+CI (`.github/workflows/test.yml`) runs `npm test` on every pull request.
 
-## Custom domain (optional, ~$15/year)
+## Deployment
 
-If you want `yourname.dev` instead of `yourusername.github.io`:
-1. Buy a domain on Namecheap or Google Domains
-2. In the repo Settings → Pages → Custom domain, enter your domain
-3. Add a CNAME record in your domain's DNS pointing to `yourusername.github.io`
-
----
-
-## Tips
-- Keep the style.css file unchanged unless you want to redesign
-- To add a new page, copy any existing .html file and update the nav `class="active"` link
-- To add a Resume link, put your PDF in the root folder and link as `href="resume.pdf"`
+The site is served by GitHub Pages from the `main` branch of `Gamvou/leonelgamvou`. Changes go through a branch and pull request. Don't commit directly to `main`.
