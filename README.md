@@ -57,13 +57,15 @@ L'image de partage `public/og.png` se régénère avec `node scripts/make-og.mjs
 
 ## Mesure d'audience
 
-Aucun traceur n'est chargé. Pour compter les visites sans cookie ni bandeau de consentement, créer un compteur sur goatcounter.com, puis renseigner son code dans `src/data/site.ts` :
+Les visites sont comptées avec [GoatCounter](https://www.goatcounter.com/), sans cookie et sans bandeau de consentement. Le compteur est `leonelgamvou` (`leonelgamvou.goatcounter.com`), réglé dans `src/data/site.ts` :
 
 ```ts
-analytics: { provider: 'goatcounter', code: 'mon-code' },
+analytics: { provider: 'goatcounter', code: 'leonelgamvou' },
 ```
 
-Le script n'est inséré que si ce champ est rempli.
+`BaseLayout.astro` insère le script `https://gc.zgo.at/count.js` une seule fois sur chaque page française et anglaise, ainsi que sur la page 404. Les pages de redirection des anciennes adresses ne le chargent pas : la visite est comptée sur la page de destination. Mettre `analytics: undefined` désactive le suivi.
+
+Les tests n'envoient aucune visite au vrai compteur : `tests/fixtures.ts` répond localement, à vide, à toute requête vers `gc.zgo.at` ou `*.goatcounter.com`, et `scripts/lighthouse.mjs` bloque ces adresses. Dans les tests, utiliser `test` et `newContext` de `tests/fixtures.ts` (et non `@playwright/test` ou `browser.newContext()`). `tests/analytics.spec.ts` vérifie la présence unique du script sur chaque page.
 
 ## Anciennes adresses
 

@@ -1,6 +1,6 @@
 export interface Analytics {
   provider: 'goatcounter';
-  /** Code du compteur GoatCounter, par exemple "leonel" pour leonel.goatcounter.com. */
+  /** Code du compteur GoatCounter, par exemple "leonelgamvou" pour leonelgamvou.goatcounter.com. */
   code: string;
 }
 
@@ -21,6 +21,6 @@ export const site: {
     linkedin: 'https://www.linkedin.com/in/leonel-gamvou-taklai-379b13294/',
     scholar: 'https://scholar.google.ca/citations?user=hvEP3yQAAAAJ&hl=en',
   },
-  // Mesure d'audience désactivée tant qu'aucun compteur n'est créé (voir README.md).
-  analytics: undefined,
+  // Mesure d'audience GoatCounter, sans cookie (voir README.md). `undefined` la désactive.
+  analytics: { provider: 'goatcounter', code: 'leonelgamvou' },
 };
