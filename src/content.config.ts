@@ -58,6 +58,8 @@ const education = defineCollection({
       place: z.string(),
       period: z.string(),
       note: z.string().optional(),
+      logo: z.enum(['uqac', 'pausti', 'ngaoundere']).optional(),
+      logoAlt: z.string().optional(),
     })
     .strict(),
 });

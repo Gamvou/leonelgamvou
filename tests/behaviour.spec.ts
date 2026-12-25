@@ -198,3 +198,72 @@ test.describe("logos des organismes (page Distinctions)", () => {
     await expect(talk.locator('img')).toHaveCount(0);
   });
 });
+
+test.describe("logos des établissements (page Formation)", () => {
+  const cases = [
+    {
+      path: `${BASE}/formation/`,
+      alts: [
+        "Logo de l'Université du Québec à Chicoutimi (UQAC)",
+        "Logo du PAUSTI, Institut panafricain des sciences fondamentales, de la technologie et de l'innovation",
+        "Logo de l'Université de Ngaoundéré (IUT de Ngaoundéré)",
+        "Logo de l'Université de Ngaoundéré (IUT de Ngaoundéré)",
+      ],
+    },
+    {
+      path: `${BASE}/en/education/`,
+      alts: [
+        'Logo of the Université du Québec à Chicoutimi (UQAC)',
+        'Logo of PAUSTI, Pan African University Institute for Basic Sciences, Technology and Innovation',
+        'University of Ngaoundéré logo (IUT Ngaoundéré)',
+        'University of Ngaoundéré logo (IUT Ngaoundéré)',
+      ],
+    },
+  ];
+  for (const c of cases) {
+    test(`${c.path} : quatre logos locaux, même hauteur, texte alternatif`, async ({ page }) => {
+      await page.goto(c.path);
+      const logos = page.locator('.org-logo img');
+      await expect(logos).toHaveCount(4);
+      expect(await logos.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')))).toEqual(c.alts);
+      await logos.evaluateAll(async (imgs) => {
+        const all = imgs as HTMLImageElement[];
+        all.forEach((i) => (i.loading = 'eager'));
+        await Promise.all(all.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = () => r(null); }))));
+      });
+      const info = await logos.evaluateAll((imgs) =>
+        (imgs as HTMLImageElement[]).map((i) => {
+          const r = i.getBoundingClientRect();
+          return { src: i.currentSrc, ok: i.naturalWidth > 0, h: Math.round(r.height), ratio: r.width / r.height, nw: i.naturalWidth, nh: i.naturalHeight };
+        }),
+      );
+      for (const i of info) {
+        expect(i.ok).toBe(true);
+        expect(new URL(i.src).host).toBe('127.0.0.1:4321');
+        expect(Math.abs(i.ratio - i.nw / i.nh)).toBeLessThan(0.05);
+      }
+      expect(new Set(info.map((i) => i.h)).size).toBe(1);
+    });
+
+    test(`${c.path} : logo avant le titre, textes alignés`, async ({ page, isMobile }) => {
+      await page.goto(c.path);
+      const entries = page.locator('article.has-logo');
+      await expect(entries).toHaveCount(4);
+      const xs: number[] = [];
+      for (let n = 0; n < 4; n++) {
+        const tile = await entries.nth(n).locator('.org-logo').boundingBox();
+        const title = await entries.nth(n).locator('h2').boundingBox();
+        if (!tile || !title) throw new Error('éléments introuvables');
+        if (isMobile) {
+          expect(tile.y + tile.height).toBeLessThanOrEqual(title.y + 1);
+          expect(Math.abs(tile.x - title.x)).toBeLessThanOrEqual(1);
+        } else {
+          expect(Math.abs(tile.y - title.y)).toBeLessThanOrEqual(8);
+          expect(tile.x + tile.width).toBeLessThanOrEqual(title.x);
+        }
+        xs.push(Math.round(title.x));
+      }
+      expect(new Set(xs).size).toBe(1);
+    });
+  }
+});

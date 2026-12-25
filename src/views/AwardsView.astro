@@ -32,9 +32,9 @@ const sections = [
               const a = item.data;
               return (
                 <li class="rule-top py-6 first:border-t-0 first:pt-0">
-                  <article class="award">
-                    <div class="award-logo">{a.logo && <OrgLogo name={a.logo} alt={a.logoAlt ?? ''} />}</div>
-                    <div class="award-body">
+                  <article class="award has-logo">
+                    <div class="has-logo-slot">{a.logo && <OrgLogo name={a.logo} alt={a.logoAlt ?? ''} />}</div>
+                    <div>
                     <h3 class="max-w-[40ch]">{t(a.name)}</h3>
                     <dl class="mt-3 grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
                       {a.org && (<><dt class="muted">{c.organisation}</dt><dd class="m-0">{t(a.org)}</dd></>)}
@@ -57,22 +57,3 @@ const sections = [
   }
 </BaseLayout>
 
-<style>
-  .award {
-    display: grid;
-    gap: 0.75rem;
-  }
-  /* Colonne du logo réservée même sans logo : les titres restent alignés d'une distinction à l'autre. */
-  .award-logo:empty {
-    display: none;
-  }
-  @media (min-width: 768px) {
-    .award {
-      grid-template-columns: 10.5rem minmax(0, 1fr);
-      column-gap: 1.5rem;
-    }
-    .award-logo:empty {
-      display: block;
-    }
-  }
-</style>
