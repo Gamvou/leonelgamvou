@@ -9,7 +9,7 @@ home:
   signature:
     heading: "Où se situent mes travaux dans le cycle de vie d'un système d'IA"
     intro: "La norme ISO/IEC 23053 décrit le cycle de vie d'un système d'apprentissage automatique. Dans la synthèse présentée à VERIFAI, nous regroupons ses étapes en trois segments."
-    description: "Schéma en trois segments successifs : avant l'entraînement, entraînement, après l'entraînement. La synthèse VERIFAI 2026 couvre les trois segments. L'étude de quantification FP16 se situe après l'entraînement."
+    description: "Schéma en trois segments successifs : avant l'entraînement, entraînement, après l'entraînement. La synthèse VERIFAI 2026 couvre les trois segments."
     segments:
       before:
         title: "Avant l'entraînement"
@@ -21,7 +21,6 @@ home:
         title: "Après l'entraînement"
         detail: "Étapes E à G : vérification et validation, déploiement, exploitation"
     synthesis: "Synthèse VERIFAI 2026"
-    fp16: "Quantification FP16"
   featuredHeading: Projets en production
   allProjects: Tous les projets
   latestHeading: Publication la plus récente
@@ -31,7 +30,7 @@ home:
     - label: Fin de la maîtrise
       value: Mars 2027 (prévue)
     - label: Postes
-      value: "Développeur web full-stack, ingénieur logiciel, vérification, validation et test de logiciels"
+      value: "Développeur web full-stack, ingénieur logiciel, ingénieur IA/ML"
 projects:
   title: Projets
   description: "Trois études de cas : NorLease, une plateforme de gestion de logements étudiants et un générateur de tests par paires."

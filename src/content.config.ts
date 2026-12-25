@@ -42,7 +42,7 @@ const experience = defineCollection({
       duration: z.string().optional(),
       summary: z.string(),
       stack: z.array(z.string()).optional(),
-      logo: z.enum(['norlease', 'univ-ngaoundere', 'sodecoton', 'cenadi']).optional(),
+      logo: z.enum(['norlease', 'univ-ngaoundere', 'sodecoton', 'cenadi', 'logements-etudiants']).optional(),
       projectSlug: z.string().optional(),
     })
     .strict(),
@@ -58,7 +58,7 @@ const education = defineCollection({
       place: z.string(),
       period: z.string(),
       note: z.string().optional(),
-      logo: z.enum(['uqac', 'pausti', 'ngaoundere']).optional(),
+      logo: z.enum(['uqac', 'pausti', 'iut-ngaoundere']).optional(),
       logoAlt: z.string().optional(),
     })
     .strict(),
@@ -98,7 +98,7 @@ const awards = defineCollection({
       amount: z.string().optional(),
       description: z.string(),
       publication: z.string().optional(),
-      logo: z.enum(['african-union', 'lif']).optional(),
+      logo: z.enum(['african-union', 'lif', 'verifai-2026']).optional(),
       logoAlt: z.string().optional(),
     })
     .strict(),
@@ -129,7 +129,6 @@ const pages = defineCollection({
                 after: z.object({ title: z.string(), detail: z.string() }).strict(),
               }),
               synthesis: z.string(),
-              fp16: z.string(),
             })
             .strict(),
           featuredHeading: z.string(),

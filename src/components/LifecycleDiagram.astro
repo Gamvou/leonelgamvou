@@ -12,11 +12,9 @@ interface Props {
   heading: string;
   segments: { before: Segment; training: Segment; after: Segment };
   synthesis: string;
-  fp16: string;
   synthesisHref: string;
-  fp16Href: string;
 }
-const { locale, description, heading, segments, synthesis, fp16, synthesisHref, fp16Href } = Astro.props;
+const { locale, description, heading, segments, synthesis, synthesisHref } = Astro.props;
 
 const wrap = (text: string, max: number): string[] => {
   const lines: string[] = [];
@@ -45,7 +43,7 @@ const hLines = list.map((s, i) => wrap(s.detail, hMax[i] ?? 30));
 const hHeight = 38 + Math.max(...hLines.map((l) => l.length)) * 21 + 22;
 const hTop = 84;
 const hBottom = hTop + hHeight;
-const hViewH = hBottom + 84;
+const hViewH = hBottom + 6;
 
 // Disposition verticale (viewBox 340 de large)
 const vX = 40;
@@ -60,7 +58,7 @@ const vBoxes = list.map((s) => {
 });
 const vLast = vBoxes[vBoxes.length - 1];
 const vEnd = vLast ? vLast.y + vLast.h : 0;
-const vViewH = vEnd + 90;
+const vViewH = vEnd + 6;
 ---
 
 <figure class="lc">
@@ -83,11 +81,6 @@ const vViewH = vEnd + 90;
     }
     <path class="arrow" d="M344 158h12m-5-5 5 5-5 5"></path>
     <path class="arrow" d="M604 158h12m-5-5 5 5-5 5"></path>
-    <a href={fp16Href}>
-      <path class="bracket" d={`M790 ${hBottom}V${hBottom + 22}`}></path>
-      <rect class="hit pill" x="620" y={hBottom + 22} width="340" height="46" rx="4"></rect>
-      <text class="t-link" x="636" y={hBottom + 51}>{t(fp16)}</text>
-    </a>
   </svg>
 
   <svg class="lc-v" viewBox={`0 0 340 ${vViewH}`} role="group" aria-labelledby="lc-v-title lc-v-desc" xmlns="http://www.w3.org/2000/svg">
@@ -109,11 +102,6 @@ const vViewH = vEnd + 90;
         </g>
       ))
     }
-    <a href={fp16Href}>
-      <path class="bracket" d={`M${vX + vW / 2} ${vEnd}V${vEnd + 20}`}></path>
-      <rect class="hit pill" x={vX} y={vEnd + 20} width={vW} height="50" rx="4"></rect>
-      <text class="t-link" x={vX + 14} y={vEnd + 51}>{t(fp16)}</text>
-    </a>
   </svg>
 </figure>
 
@@ -174,10 +162,6 @@ const vViewH = vEnd + 90;
     fill: transparent;
     stroke: transparent;
     stroke-width: 3;
-  }
-  .pill {
-    stroke: var(--accent);
-    stroke-width: 1.5;
   }
   a:hover .t-link {
     text-decoration-thickness: 2px;

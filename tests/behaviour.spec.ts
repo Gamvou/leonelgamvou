@@ -110,14 +110,15 @@ test('le schéma du cycle de vie est un jeu de liens accessibles au clavier', as
   await expect(group.locator('title')).toHaveCount(1);
   await expect(group.locator('desc')).toHaveCount(1);
   const links = group.locator('a');
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(1);
   await expect(links.nth(0)).toHaveAttribute('href', `${BASE}/recherche/#verifai-2026`);
-  await expect(links.nth(1)).toHaveAttribute('href', `${BASE}/recherche/#fp16-mobilenetv3`);
   await links.nth(0).focus();
-  await page.keyboard.press('Tab');
-  await expect(links.nth(1)).toBeFocused();
+  await expect(links.nth(0)).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/recherche\/#fp16-mobilenetv3$/);
+  await expect(page).toHaveURL(/\/recherche\/#verifai-2026$/);
+  // la quantification FP16 n'apparaît plus dans le schéma
+  await page.goto(`${BASE}/`);
+  await expect(page.locator('figure.lc')).not.toContainText(/FP16/i);
 });
 
 test('aucun texte provisoire ni formule proscrite', async ({ page }) => {
@@ -141,14 +142,14 @@ test('faits écartés ou à ne pas publier', async ({ page }) => {
 
 test.describe("logos des organismes (page Distinctions)", () => {
   const cases = [
-    { path: `${BASE}/distinctions/`, alts: ["Logo de l'Union africaine", "Logo du Laboratoire d'informatique formelle (LIF), UQAC"] },
-    { path: `${BASE}/en/awards/`, alts: ['African Union logo', 'Logo of the Formal Computing Laboratory (LIF), UQAC'] },
+    { path: `${BASE}/distinctions/`, alts: ["Logo de l'Union africaine", "Logo du Laboratoire d'informatique formelle (LIF), UQAC", 'Logo de VERIFAI 2026'] },
+    { path: `${BASE}/en/awards/`, alts: ['African Union logo', 'Logo of the Formal Computing Laboratory (LIF), UQAC', 'VERIFAI 2026 logo'] },
   ];
   for (const c of cases) {
-    test(`${c.path} : deux logos, même hauteur, texte alternatif`, async ({ page }) => {
+    test(`${c.path} : trois logos, même hauteur, texte alternatif`, async ({ page }) => {
       await page.goto(c.path);
       const logos = page.locator('.org-logo img');
-      await expect(logos).toHaveCount(2);
+      await expect(logos).toHaveCount(3);
       const alts = await logos.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')));
       expect(alts).toEqual(c.alts);
       // chargés, locaux (aucune image externe) et de même hauteur
@@ -191,12 +192,6 @@ test.describe("logos des organismes (page Distinctions)", () => {
       else expect(new Set(xs).size).toBe(1);
     });
   }
-
-  test('aucun logo pour VerifAI (pas de logo officiel autonome)', async ({ page }) => {
-    await page.goto(`${BASE}/distinctions/`);
-    const talk = page.locator('article.award', { hasText: 'VERIFAI 2026' });
-    await expect(talk.locator('img')).toHaveCount(0);
-  });
 });
 
 test.describe("logos des établissements (page Formation)", () => {
@@ -206,8 +201,8 @@ test.describe("logos des établissements (page Formation)", () => {
       alts: [
         "Logo de l'Université du Québec à Chicoutimi (UQAC)",
         "Logo du PAUSTI, Institut panafricain des sciences fondamentales, de la technologie et de l'innovation",
-        "Logo de l'Université de Ngaoundéré (IUT de Ngaoundéré)",
-        "Logo de l'Université de Ngaoundéré (IUT de Ngaoundéré)",
+        "Logo de l'Institut universitaire de technologie (IUT) de Ngaoundéré",
+        "Logo de l'Institut universitaire de technologie (IUT) de Ngaoundéré",
       ],
     },
     {
@@ -215,8 +210,8 @@ test.describe("logos des établissements (page Formation)", () => {
       alts: [
         'Logo of the Université du Québec à Chicoutimi (UQAC)',
         'Logo of PAUSTI, Pan African University Institute for Basic Sciences, Technology and Innovation',
-        'University of Ngaoundéré logo (IUT Ngaoundéré)',
-        'University of Ngaoundéré logo (IUT Ngaoundéré)',
+        'Logo of the Institut Universitaire de Technologie (IUT) Ngaoundéré',
+        'Logo of the Institut Universitaire de Technologie (IUT) Ngaoundéré',
       ],
     },
   ];
@@ -266,4 +261,36 @@ test.describe("logos des établissements (page Formation)", () => {
       expect(new Set(xs).size).toBe(1);
     });
   }
+});
+
+test.describe('pied de page : icônes et liens', () => {
+  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
+    test(`${path} : quatre liens exacts, icônes de même taille masquées aux lecteurs d'écran`, async ({ page }) => {
+      await page.goto(path);
+      const links = page.locator('footer#contact a');
+      await expect(links).toHaveCount(4);
+      const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(hrefs).toEqual([
+        'mailto:lioneltaklai@gmail.com',
+        'https://github.com/Gamvou',
+        'https://www.linkedin.com/in/leonel-gamvou-taklai-379b13294/',
+        'https://scholar.google.ca/citations?user=hvEP3yQAAAAJ&hl=en',
+      ]);
+      const icons = page.locator('footer#contact a svg.footer-icon');
+      await expect(icons).toHaveCount(4);
+      for (let n = 0; n < 4; n++) {
+        await expect(icons.nth(n)).toHaveAttribute('aria-hidden', 'true');
+        await expect(links.nth(n)).toHaveText(/\S/);
+      }
+      const sizes = await icons.evaluateAll((els) => els.map((e) => `${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
+      expect(new Set(sizes).size).toBe(1);
+    });
+  }
+});
+
+test("page Expérience : le logo de l'expérience de pigiste est affiché", async ({ page }) => {
+  await page.goto(`${BASE}/experience/`);
+  const entry = page.locator('li', { hasText: 'Pigiste' }).first();
+  await expect(entry.locator('img')).toHaveCount(1);
+  expect(new URL(await entry.locator('img').evaluate((i) => (i as HTMLImageElement).currentSrc || i.getAttribute('src') || ''), 'http://x').pathname).toMatch(/logements-etudiants/);
 });

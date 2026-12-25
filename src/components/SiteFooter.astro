@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import { ui } from '../i18n/ui';
 import type { Locale } from '../i18n/routes';
+import FooterIcon from './FooterIcon.astro';
 
 interface Props {
   locale: Locale;
@@ -16,12 +17,12 @@ const year = new Date().getFullYear();
     <div>
       <h2>{t.contact}</h2>
       <p class="mt-2 max-w-[48ch] muted">{t.contactIntro}</p>
-      <p class="mt-4 text-lg"><a class="inline-flex min-h-11 items-center" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="mt-4 text-lg"><a class="inline-flex min-h-11 items-center gap-2" href={`mailto:${site.email}`}><FooterIcon name="mail" />{site.email}</a></p>
     </div>
     <ul class="list-none p-0 m-0 flex flex-wrap gap-x-6 md:flex-col md:gap-x-0">
-      <li><a class="inline-flex min-h-11 items-center" href={site.links.github}>{t.links.github}</a></li>
-      <li><a class="inline-flex min-h-11 items-center" href={site.links.linkedin}>{t.links.linkedin}</a></li>
-      <li><a class="inline-flex min-h-11 items-center" href={site.links.scholar}>{t.links.scholar}</a></li>
+      <li><a class="inline-flex min-h-11 items-center gap-2" href={site.links.github}><FooterIcon name="github" />{t.links.github}</a></li>
+      <li><a class="inline-flex min-h-11 items-center gap-2" href={site.links.linkedin}><FooterIcon name="linkedin" />{t.links.linkedin}</a></li>
+      <li><a class="inline-flex min-h-11 items-center gap-2" href={site.links.scholar}><FooterIcon name="scholar" />{t.links.scholar}</a></li>
     </ul>
   </div>
   <p class="wrap pb-8 text-sm muted">© {year} {site.name} · {site.location}</p>

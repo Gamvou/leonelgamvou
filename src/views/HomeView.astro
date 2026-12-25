@@ -34,7 +34,6 @@ const person = {
   knowsLanguage: ['fr', 'en', 'it'],
   sameAs: [site.links.github, site.links.linkedin, site.links.scholar],
 };
-const fp16 = publications.find((p) => p.data.anchor === 'fp16-mobilenetv3');
 const verifai = publications.find((p) => p.data.anchor === 'verifai-2026');
 ---
 
@@ -62,9 +61,7 @@ const verifai = publications.find((p) => p.data.anchor === 'verifai-2026');
         description={t(h.signature.description)}
         segments={h.signature.segments}
         synthesis={h.signature.synthesis}
-        fp16={h.signature.fp16}
         synthesisHref={routeUrl(locale, 'research', undefined, verifai?.data.anchor)}
-        fp16Href={routeUrl(locale, 'research', undefined, fp16?.data.anchor)}
       />
     </div>
   </section>
