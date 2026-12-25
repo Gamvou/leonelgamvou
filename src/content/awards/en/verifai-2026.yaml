@@ -4,3 +4,5 @@ name: "VERIFAI 2026: The interplay between AI and Formal Verification"
 period: 8 to 11 March 2026, Villebrumier, France
 description: Presentation of the synthesis of verification and validation methods across the machine learning lifecycle.
 publication: verifai-2026
+logo: verifai-2026
+logoAlt: "VERIFAI 2026 logo"

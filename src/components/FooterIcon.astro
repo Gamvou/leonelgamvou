@@ -1,0 +1,25 @@
+---
+import mail from '../assets/icons/mail.svg?raw';
+import github from '../assets/icons/github.svg?raw';
+import linkedin from '../assets/icons/linkedin.svg?raw';
+import scholar from '../assets/icons/google-scholar.svg?raw';
+
+interface Props {
+  name: 'mail' | 'github' | 'linkedin' | 'scholar';
+}
+const icons = { mail, github, linkedin, scholar };
+const raw = icons[Astro.props.name];
+const viewBox = /viewBox="([^"]+)"/.exec(raw)?.[1] ?? '0 0 24 24';
+// Les fichiers SVG restent intacts dans le dépôt ; on ne reprend ici que le dessin, décoratif.
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>[\s\S]*?<\/title>/, '');
+---
+
+<svg class="footer-icon" viewBox={viewBox} fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" set:html={inner} />
+
+<style>
+  .footer-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+</style>

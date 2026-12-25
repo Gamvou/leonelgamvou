@@ -7,3 +7,4 @@ duration: 10 months
 summary: "Contract for a private landlord: design and production release of a student housing management application, from requirements analysis to deployment."
 stack: [Next.js, Prisma, Supabase, PostgreSQL, Tailwind CSS]
 projectSlug: logements-etudiants
+logo: logements-etudiants

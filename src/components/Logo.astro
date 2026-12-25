@@ -4,11 +4,12 @@ import norlease from '../assets/logos/norlease.jpeg';
 import ngaoundere from '../assets/logos/univ-ngaoundere.jpeg';
 import sodecoton from '../assets/logos/sodecoton.png';
 import cenadi from '../assets/logos/cenadi.png';
+import logementsEtudiants from '../assets/logos/logements-etudiants.png';
 
 interface Props {
-  name: 'norlease' | 'univ-ngaoundere' | 'sodecoton' | 'cenadi';
+  name: 'norlease' | 'univ-ngaoundere' | 'sodecoton' | 'cenadi' | 'logements-etudiants';
 }
-const logos = { norlease, 'univ-ngaoundere': ngaoundere, sodecoton, cenadi };
+const logos = { norlease, 'univ-ngaoundere': ngaoundere, sodecoton, cenadi, 'logements-etudiants': logementsEtudiants };
 const { name } = Astro.props;
 ---
 

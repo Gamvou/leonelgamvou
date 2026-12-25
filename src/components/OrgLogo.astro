@@ -4,9 +4,10 @@ import africanUnion from '../assets/logos/orgs/african-union.png';
 import lif from '../assets/logos/orgs/lif.png';
 import uqac from '../assets/logos/orgs/uqac.svg';
 import pausti from '../assets/logos/orgs/pausti.png';
-import ngaoundere from '../assets/logos/orgs/ngaoundere.png';
+import iutNgaoundere from '../assets/logos/orgs/iut-ngaoundere.png';
+import verifai from '../assets/logos/orgs/verifai-2026.png';
 
-export type OrgLogoName = 'african-union' | 'lif' | 'uqac' | 'pausti' | 'ngaoundere';
+export type OrgLogoName = 'african-union' | 'lif' | 'uqac' | 'pausti' | 'iut-ngaoundere' | 'verifai-2026';
 
 interface Props {
   name: OrgLogoName;
@@ -19,7 +20,8 @@ const logos = {
   lif: { image: lif, tile: 'dark' },
   uqac: { image: uqac, tile: 'light' },
   pausti: { image: pausti, tile: 'light' },
-  ngaoundere: { image: ngaoundere, tile: 'light' },
+  'iut-ngaoundere': { image: iutNgaoundere, tile: 'light' },
+  'verifai-2026': { image: verifai, tile: 'light' },
 } as const;
 const { name, alt } = Astro.props;
 const { image, tile } = logos[name];
