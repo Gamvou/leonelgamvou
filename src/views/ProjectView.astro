@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routeUrl, type Locale } from '../i18n/routes';
+import { keyOf, pageCopy, projectSlugs, typo } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  project: CollectionEntry<'projects'>;
+}
+const { locale, project } = Astro.props;
+const copy = (await pageCopy(locale)).projects;
+const p = project.data;
+const t = (s: string) => typo(s, locale);
+const slugs = await projectSlugs(keyOf(project.id));
+---
+
+<BaseLayout locale={locale} routeKey="projects" slugs={slugs} title={`${p.title} · ${copy.caseStudy}`} description={t(p.description)} type="article">
+  <article class="wrap pt-10 pb-6 md:pt-14">
+    <p class="muted"><a class="inline-flex min-h-11 items-center" href={routeUrl(locale, 'projects')}>{copy.backToList}</a></p>
+    <h1 class="mt-2 max-w-[24ch]">{p.title}</h1>
+    {(p.role || p.period) && <p class="mt-3 text-lg muted">{[p.role, p.period].filter(Boolean).map((s) => t(s ?? '')).join(' · ')}</p>}
+    <p class="mt-3"><span class="font-semibold">{copy.stackLabel}{locale === 'fr' ? '\u00A0' : ''}:</span> {p.stack.join(', ')}</p>
+
+    <section class="mt-10" aria-labelledby="ctx"><h2 id="ctx">{copy.contextHeading}</h2><p class="prose-serif mt-3">{t(p.context)}</p></section>
+
+    {
+      p.constraints && p.constraints.length > 0 && (
+        <section class="mt-10" aria-labelledby="cons"><h2 id="cons">{copy.constraintsHeading}</h2><ul class="prose-serif mt-3 list-disc pl-6">{p.constraints.map((c) => <li>{t(c)}</li>)}</ul></section>
+      )
+    }
+
+    {
+      p.decisions && p.decisions.length > 0 && (
+        <section class="mt-10" aria-labelledby="dec">
+          <h2 id="dec">{copy.decisionsHeading}</h2>
+          <ol class="mt-4 list-none p-0">
+            {
+              p.decisions.map((d) => (
+                <li class="rule-top py-5 first:border-t-0 first:pt-0">
+                  <h3>{t(d.title)}</h3>
+                  <p class="prose-serif mt-2">{t(d.detail)}</p>
+                  {d.reason && <p class="prose-serif mt-2 muted"><em>{copy.reasonLabel}{locale === 'fr' ? '\u00A0' : ''}:</em> {t(d.reason)}</p>}
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="mt-10" aria-labelledby="res"><h2 id="res">{copy.resultHeading}</h2><p class="prose-serif mt-3">{t(p.result)}</p></section>
+
+    {
+      p.links.length > 0 && (
+        <ul class="mt-6 flex list-none flex-wrap gap-x-6 p-0">{p.links.map((l) => <li><a class="inline-flex min-h-11 items-center" href={l.href}>{l.label}</a></li>)}</ul>
+      )
+    }
+  </article>
+</BaseLayout>

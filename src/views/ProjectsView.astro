@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
+import type { Locale } from '../i18n/routes';
+import { inLocale, pageCopy, typo } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await pageCopy(locale);
+const c = copy.projects;
+const projects = (await inLocale('projects', locale)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout locale={locale} routeKey="projects" title={`${c.title} · Leonel Gamvou Tak-lai`} description={typo(c.description, locale)}>
+  <PageHeader title={c.title} intro={typo(c.intro, locale)} />
+  <section class="wrap pb-6" aria-label={c.title}>
+    {projects.map((project) => <ProjectSummary project={project} locale={locale} readLabel={c.readCase} kindLabel={c.kinds[project.data.kind]} />)}
+  </section>
+</BaseLayout>

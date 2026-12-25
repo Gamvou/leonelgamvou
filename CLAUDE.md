@@ -4,30 +4,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Static personal portfolio site for Leonel Gamvou Tak-lai (MSc CS, UQAC; AI/ML V&V). Plain HTML + one shared CSS file — no build step, package manager, linter, or tests. To preview, open `index.html` in a browser (or serve the folder, e.g. `python -m http.server`). Deployment is GitHub Pages from the `main` branch (see README.md).
+Bilingual personal portfolio of Leonel Gamvou Tak-lai (MSc CS, UQAC; V&V of AI systems and production web development). Astro 7 static output, strict TypeScript (TypeScript 6: `@astrojs/check` does not accept 7 yet), Tailwind CSS 4 via `@tailwindcss/vite`. French is the default language at the site root, English lives under `/en/`. Deployed to GitHub Pages at `https://gamvou.github.io/leonelgamvou/` (`site` and `base: '/leonelgamvou'` in `astro.config.mjs`). README.md (in French) documents how to add a scholarship, project, publication, experience or page.
 
 ## Commands
 
 - `npm ci` then `npx playwright install chromium` — one-time setup.
-- `npm test` — runs `lint:html` then `test:e2e`.
-- `npm run lint:html` — html-validate on `*.html` (rules in `.htmlvalidate.json`, `recommended` preset).
-- `npm run test:e2e` — Playwright (`playwright.config.js`, tests in `tests/`). It starts `http-server` on 127.0.0.1:8080 itself and runs each page in `desktop` and `mobile` projects, checking: HTTP 200, no console/page errors, no broken `<img>`, no broken internal links. External requests (Google Fonts) are stubbed.
-- Single test: `npx playwright test -g projects --project=mobile`.
-- CI: `.github/workflows/test.yml` runs `npm test` on every pull request. When adding a page, add its name to the `pages` array in `tests/pages.spec.js`.
+- `npm run dev` / `npm run build` / `npm run preview` (preview serves `dist/` on 127.0.0.1:4321 under `/leonelgamvou/`).
+- `npm test` — `astro check`, `astro build`, `html-validate` on `dist/`, then Playwright (desktop and mobile projects) against `astro preview`.
+- `npm run lighthouse` — mobile Lighthouse on the build; fails below 95 in any category.
+- Single test: `npx playwright test -g "axe" --project=mobile`.
+- CI: `.github/workflows/test.yml` runs `npm test` and Lighthouse on every pull request. `deploy.yml` deploys with `withastro/action` on push to `main` only. GitHub Pages source must be "GitHub Actions".
+- Never disable a lint, axe or test rule to get green; fix the cause.
 
 ## Architecture
 
-- Five pages, each a standalone HTML file: `index.html` (About), `publications.html`, `projects.html`, `education.html`, `experience.html`.
-- `style.css` is the single shared stylesheet (design tokens in `:root`: `--serif/--mono/--sans`, `--ink*`, `--bg*`, `--accent`). Fonts load from Google Fonts via `<link>` in each page's `<head>`.
-- The nav bar, `<head>` block, and the small inline `<script>` (mobile nav toggle via `#navToggle` / `#navLinks`) are **duplicated in every page**. Any nav or head change must be applied to all five files, and the `active` class on the nav link must match the page.
-- Assets (logos, photo, PDF) live flat in the repo root and are referenced by relative path (e.g. `logo.jpg` favicon/nav logo, `leonel.JPG` profile photo, `*_logo.*` company/university logos used in experience/education).
+- Content lives in typed collections (`src/content.config.ts`, Zod schemas, `.strict()`): `projects`, `experience`, `education`, `publications`, `awards`, `pages`. One YAML file per entry and per language in `fr/` and `en/`; `inLocale()` in `src/lib/content.ts` throws if the two languages do not have the same files. No content text is written in pages or components. UI labels are in `src/i18n/ui.ts`.
+- `src/views/*View.astro` render each page for a locale; `src/pages/**` are thin route files. Routes and base handling are in `src/i18n/routes.ts`: always build links with `routeUrl()` / `assetUrl()` so `base` is respected, and compute the active nav link from the URL (`activeKey`).
+- Layout, header, footer, `<head>`, theme script and JSON-LD exist once (`src/layouts/BaseLayout.astro`, `src/components/Site*.astro`). The hero (photo, name, links) is only on the home page.
+- Old URLs `experience.html`, `projects.html`, `education.html`, `publications.html` are static endpoints (`src/pages/*.html.ts`) producing meta-refresh redirect pages to the English pages. The slides PDF stays at `public/Gamvou_Presentation_Workshop_VERIFAI.pdf`.
+- Design tokens (colors for light and dark) are CSS variables in `src/styles/global.css`. Accent color is only for links, buttons and the signature lifecycle diagram (`LifecycleDiagram.astro`).
+- When adding a page, add its URL pair to `tests/pages.ts`.
+
+## Writing rules
+
+- Never invent a figure, date, technology, result or testimonial. If a fact is missing, ask or omit it; no placeholder text in the published site.
+- French uses non-breaking spaces before `: ; ! ? % $` (applied at render time by `typo()`); no em dashes; avoid the banned phrases listed in `tests/behaviour.spec.ts`.
+- Facts withheld on purpose (the test `faits écartés ou à ne pas publier` enforces them): the private landlord's name, the SODECOTON user figures, the Customer Revenue project, unverified ACM Computing Surveys claim.
 
 ## Git workflow
 
 - Always work on a branch. Never commit or push directly to `main`.
 - Never merge a pull request without the user's explicit go-ahead.
-
-## Notes
-
-- README.md is a leftover template guide: its placeholders (`Your Full Name`, `data/photo.jpg`, `data/logos/`) are already filled in, and assets are in the root, not `data/`. Don't follow its paths.
-- Keep `style.css` named as is; every page links to it.

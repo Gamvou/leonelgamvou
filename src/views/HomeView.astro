@@ -1,0 +1,105 @@
+---
+import { getImage } from 'astro:assets';
+import portrait from '../assets/leonel-portrait.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Portrait from '../components/Portrait.astro';
+import LifecycleDiagram from '../components/LifecycleDiagram.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import { site } from '../data/site';
+import { routeUrl, type Locale } from '../i18n/routes';
+import { inLocale, pageCopy, typo } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await pageCopy(locale);
+const h = copy.home;
+const t = (s: string) => typo(s, locale);
+const projects = (await inLocale('projects', locale)).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const publications = (await inLocale('publications', locale)).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const latest = publications[0];
+const portraitImage = await getImage({ src: portrait, width: 480, height: 600, format: 'jpg' });
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: new URL(routeUrl(locale, 'home'), Astro.site).href,
+  image: new URL(portraitImage.src, Astro.site).href,
+  description: h.description,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Université du Québec à Chicoutimi' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Chicoutimi', addressRegion: 'QC', addressCountry: 'CA' },
+  knowsLanguage: ['fr', 'en', 'it'],
+  sameAs: [site.links.github, site.links.linkedin, site.links.scholar],
+};
+const fp16 = publications.find((p) => p.data.anchor === 'fp16-mobilenetv3');
+const verifai = publications.find((p) => p.data.anchor === 'verifai-2026');
+---
+
+<BaseLayout locale={locale} routeKey="home" title={h.title} description={h.description} jsonLd={[person]}>
+  <section class="wrap grid gap-8 py-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-14 md:py-16" aria-labelledby="top">
+    <div>
+      <h1 id="top">{site.name}</h1>
+      <p class="mt-3 max-w-[44ch] text-lg muted">{t(h.positioning)}</p>
+      <div class="prose-serif mt-6 text-[1.1rem]">{h.pitch.map((p) => <p>{t(p)}</p>)}</div>
+      <p class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-solid" href="#contact">{h.ctaContact}</a>
+        <a class="btn btn-outline" href={routeUrl(locale, 'projects')}>{h.ctaProjects}</a>
+      </p>
+    </div>
+    <Portrait locale={locale} class="md:order-last" />
+  </section>
+
+  <section class="wrap rule-top py-12" aria-labelledby="signature-h">
+    <h2 id="signature-h" class="max-w-[28ch]">{t(h.signature.heading)}</h2>
+    <p class="prose-serif mt-3">{t(h.signature.intro)}</p>
+    <div class="mt-8">
+      <LifecycleDiagram
+        locale={locale}
+        heading={h.signature.heading}
+        description={t(h.signature.description)}
+        segments={h.signature.segments}
+        synthesis={h.signature.synthesis}
+        fp16={h.signature.fp16}
+        synthesisHref={routeUrl(locale, 'research', undefined, verifai?.data.anchor)}
+        fp16Href={routeUrl(locale, 'research', undefined, fp16?.data.anchor)}
+      />
+    </div>
+  </section>
+
+  <section class="wrap rule-top py-12" aria-labelledby="featured-h">
+    <h2 id="featured-h">{h.featuredHeading}</h2>
+    <div class="mt-6">
+      {featured.map((project) => <ProjectSummary project={project} locale={locale} readLabel={copy.projects.readCase} level={3} />)}
+    </div>
+    <p class="mt-2"><a class="inline-flex min-h-11 items-center" href={routeUrl(locale, 'projects')}>{h.allProjects}</a></p>
+  </section>
+
+  {
+    latest && (
+      <section class="wrap rule-top py-12" aria-labelledby="latest-h">
+        <h2 id="latest-h">{h.latestHeading}</h2>
+        <div class="mt-6">
+          <PublicationEntry publication={latest} locale={locale} copyLabel={copy.research.copyBibtex} copiedLabel={copy.research.copied} bibtexSummary={copy.research.bibtexSummary} authorsLabel={copy.research.authorsLabel} />
+        </div>
+        <p class="mt-2"><a class="inline-flex min-h-11 items-center" href={routeUrl(locale, 'research')}>{h.allResearch}</a></p>
+      </section>
+    )
+  }
+
+  <section class="wrap rule-top py-12" aria-labelledby="availability-h">
+    <h2 id="availability-h">{h.availabilityHeading}</h2>
+    <dl class="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-[auto_1fr]">
+      {
+        h.availability.map((item) => (
+          <>
+            <dt class="font-semibold">{t(item.label)}</dt>
+            <dd class="m-0 max-w-[60ch]">{t(item.value)}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routeUrl } from '../i18n/routes';
+import { pageCopy } from '../lib/content';
+
+const fr = (await pageCopy('fr')).notFound;
+const en = (await pageCopy('en')).notFound;
+---
+
+<BaseLayout locale="fr" routeKey="home" title={`${fr.title} · ${en.title}`} description={fr.message} noindex>
+  <section class="wrap py-16" lang="fr">
+    <h1>{fr.title}</h1>
+    <p class="prose-serif mt-4">{fr.message}</p>
+    <p class="mt-6"><a class="btn btn-solid" href={routeUrl('fr', 'home')}>{fr.back}</a></p>
+  </section>
+  <section class="wrap rule-top py-12" lang="en">
+    <h2>{en.title}</h2>
+    <p class="prose-serif mt-4">{en.message}</p>
+    <p class="mt-6"><a class="btn btn-outline" href={routeUrl('en', 'home')}>{en.back}</a></p>
+  </section>
+</BaseLayout>

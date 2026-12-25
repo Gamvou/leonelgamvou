@@ -1,51 +1,76 @@
-# Leonel Gamvou Tak-lai — Portfolio
+# Portfolio de Leonel Gamvou Tak-lai
 
-Personal portfolio site of Leonel Gamvou Tak-lai, MSc Computer Science student at UQAC (Chicoutimi, Québec, Canada). His research covers trustworthy AI, verification & validation of AI/ML systems, and software testing.
+Site personnel bilingue (français à la racine, anglais sous `/en/`) de Leonel Gamvou Tak-lai, étudiant à la maîtrise en informatique à l'UQAC. Il présente ses recherches sur la vérification et la validation des systèmes d'IA, ses projets web en production, son parcours et ses distinctions.
 
-It is a static site: plain HTML plus one shared stylesheet, with no build step and no runtime dependencies. Fonts load from Google Fonts.
+Publié sur GitHub Pages : <https://gamvou.github.io/leonelgamvou/>
 
-## Pages
+## Technologies
 
-| File | Content |
-|------|---------|
-| `index.html` | About, research interests, recent news |
-| `publications.html` | Research papers (with slides PDF for the VERIFAI workshop talk) |
-| `projects.html` | Web platforms (Norlease, student housing and internship management) and AI/ML or testing projects |
-| `education.html` | Academic background |
-| `experience.html` | Internships and professional experience |
-| `style.css` | Shared stylesheet (design tokens in `:root`). Don't rename: every page links to it. |
+Astro 7 (sortie statique), TypeScript strict (TypeScript 6, car `@astrojs/check` n'accepte pas encore la version 7), Tailwind CSS 4, polices Fontsource hébergées localement (Schibsted Grotesk, Source Serif 4), images optimisées avec `astro:assets`. Aucun framework JavaScript : le site se lit et se navigue sans JavaScript.
 
-Images (`logo.jpg`, `leonel.JPG`, `*_logo.*`) and `Gamvou_Presentation_Workshop_VERIFAI.pdf` sit in the repo root and are referenced by relative path.
+## Commandes
 
-Each page repeats the `<head>` block, the nav bar and the small inline script for the mobile nav toggle. When you change any of these, change all five pages. The `active` class on the nav link must match the page.
-
-## Preview locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```sh
-python -m http.server
-```
-
-## Tests
-
-Setup (once):
+Node 22.23 ou plus récent (Node 24 en CI).
 
 ```sh
 npm ci
-npx playwright install chromium
+npx playwright install chromium   # une seule fois
+npm run dev                       # serveur de développement
+npm run build                     # compile dans dist/
+npm run preview                   # sert dist/ sur http://127.0.0.1:4321/leonelgamvou/
+npm test                          # astro check, compilation, html-validate, Playwright (dont axe)
+npm run lighthouse                # Lighthouse mobile sur dist/ (échoue sous 95)
 ```
 
-```sh
-npm test            # lint:html, then test:e2e
-npm run lint:html   # html-validate on *.html (rules in .htmlvalidate.json)
-npm run test:e2e    # Playwright, desktop and mobile projects
+`npm test` compile le site avant de le tester. Playwright tourne en versions ordinateur et mobile : erreurs de console, images et liens cassés, liens qui ignorent la base `/leonelgamvou`, `hreflang`, données structurées, axe (WCAG 2.2 AA, thèmes clair et sombre), absence de défilement horizontal à 360, 768, 1280 et 1920 px, zones tactiles de 44 px, menu au clavier, changement de langue, redirections des anciennes adresses, lecture sans JavaScript, formules proscrites.
+
+## Structure
+
+```
+src/content/        un fichier YAML par entrée et par langue (fr/ et en/), validé par src/content.config.ts
+  projects/ experience/ education/ publications/ awards/
+  pages/fr.yaml, en.yaml   textes de chaque page (accueil, introductions, titres, descriptions)
+src/data/site.ts    nom, courriel, liens (GitHub, LinkedIn, Scholar), mesure d'audience
+src/i18n/           routes.ts (adresses FR/EN, base, lien actif), ui.ts (libellés de l'interface)
+src/layouts/        BaseLayout : <head>, SEO, hreflang, thème, lien d'évitement
+src/components/     en-tête, pied de page, schéma du cycle de vie, publication, projet, portrait
+src/views/          une vue par page, partagée par le français et l'anglais
+src/pages/          fichiers de routes minces (une ligne par langue) et redirections *.html
+public/             PDF des diapositives (même adresse qu'avant) et og.png
+tests/, scripts/    Playwright, Lighthouse, captures, génération de og.png
 ```
 
-The Playwright suite (`tests/pages.spec.js`) starts `http-server` on `127.0.0.1:8080`. For each page it checks for HTTP 200, no console or page errors, no broken images and no broken internal links. Google Fonts requests are stubbed. When you add a page, add its file name to the `pages` array in that spec.
+Les deux versions d'une entrée doivent exister : la compilation échoue si un fichier manque dans une langue. Aucun texte de contenu n'est écrit dans les pages : tout vient des fichiers YAML.
 
-CI (`.github/workflows/test.yml`) runs `npm test` on every pull request.
+## Ajouter du contenu
 
-## Deployment
+Dans chaque cas, créer le même nom de fichier dans `fr/` et `en/`. Le schéma refuse les champs inconnus et signale les champs manquants.
 
-The site is served by GitHub Pages from the `main` branch of `Gamvou/leonelgamvou`. Changes go through a branch and pull request. Don't commit directly to `main`.
+- **Bourse ou financement** : `src/content/awards/<langue>/<nom>.yaml` avec `kind: funding`, `order`, `name`, `org`, `program`, `period`, `amount`, `description`. Pour une communication scientifique, `kind: talk` (champ `publication` : ancre de la publication liée). Pour une attestation, `kind: certification` avec titre, organisme, date et lien de vérification : la section « Attestations et certifications » n'apparaît que si une entrée existe.
+- **Projet** : `src/content/projects/<langue>/<nom>.yaml`. `urlSlug` est le segment d'adresse (il peut différer entre les langues), `featured: true` l'affiche sur l'accueil. `decisions[].reason` et `constraints` sont facultatifs et ne s'affichent que s'ils sont remplis. Ne rien inventer : un champ sans fait vérifié se laisse vide.
+- **Publication** : `src/content/publications/<langue>/<nom>.yaml` avec `anchor`, `date` (AAAA-MM), `bibtex`. N'ajouter `doi` et `journal` (volume, numéro) que s'ils sont vérifiés. Les données structurées `ScholarlyArticle` et le bouton de copie BibTeX en découlent.
+- **Expérience** : `src/content/experience/<langue>/<nom>.yaml`. `projectSlug` est le nom de fichier d'un projet (sans langue) : il crée le lien vers l'étude de cas. Les logos disponibles sont listés dans `src/components/Logo.astro`.
+- **Formation** : `src/content/education/<langue>/<nom>.yaml`.
+- **Nouvelle page** : ajouter la clé dans `src/i18n/routes.ts`, un libellé dans `src/i18n/ui.ts`, le bloc de textes dans `src/content/pages/*.yaml` (et son schéma), une vue dans `src/views/` et deux fichiers de route dans `src/pages/`. Ajouter la paire d'adresses dans `tests/pages.ts`.
+
+L'image de partage `public/og.png` se régénère avec `node scripts/make-og.mjs`.
+
+## Mesure d'audience
+
+Aucun traceur n'est chargé. Pour compter les visites sans cookie ni bandeau de consentement, créer un compteur sur goatcounter.com, puis renseigner son code dans `src/data/site.ts` :
+
+```ts
+analytics: { provider: 'goatcounter', code: 'mon-code' },
+```
+
+Le script n'est inséré que si ce champ est rempli.
+
+## Anciennes adresses
+
+`experience.html`, `projects.html`, `education.html` et `publications.html` sont des pages de redirection (balise `meta refresh` et adresse canonique) vers les pages anglaises équivalentes. Le PDF des diapositives conserve son adresse `/leonelgamvou/Gamvou_Presentation_Workshop_VERIFAI.pdf`.
+
+## Déploiement
+
+Le workflow `.github/workflows/deploy.yml` compile et publie le site à chaque push sur `main` (action officielle `withastro/action`). **Dans Settings → Pages, la source doit être « GitHub Actions »** et non « Deploy from a branch ». Le workflow `test.yml` s'exécute sur chaque pull request.
+
+Le travail se fait toujours sur une branche, avec une pull request vers `main`.

@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { routeUrl, type Locale } from '../i18n/routes';
+import { typo } from '../lib/content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+  readLabel: string;
+  kindLabel?: string;
+  level?: 2 | 3;
+}
+const { project, locale, readLabel, kindLabel, level = 2 } = Astro.props;
+const p = project.data;
+const Heading = `h${level}` as 'h2' | 'h3';
+const t = (s: string) => typo(s, locale);
+---
+
+<article class="py-8 rule-top first:border-t-0 first:pt-0">
+  <Heading class="max-w-[30ch]">
+    <a class="inline-flex min-h-11 items-center no-underline hover:underline" href={routeUrl(locale, 'projects', p.urlSlug)}>{p.title}</a>
+  </Heading>
+  {kindLabel && <p class="mt-1 muted text-sm">{kindLabel}</p>}
+  <p class="prose-serif mt-3">{t(p.summary)}</p>
+  <ul class="tag-list mt-3 list-none p-0">{p.stack.map((tech) => <li>{tech}</li>)}</ul>
+  <p class="mt-3"><a class="inline-flex min-h-11 items-center" href={routeUrl(locale, 'projects', p.urlSlug)}>{readLabel}<span class="sr-only">, {p.title}</span></a></p>
+</article>

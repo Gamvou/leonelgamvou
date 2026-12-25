@@ -1,0 +1,140 @@
+import { expect, test } from '@playwright/test';
+import { BASE, allPages, pairs, redirects } from './pages';
+
+const ORIGIN = 'http://127.0.0.1:4321';
+
+test.describe('anciennes adresses', () => {
+  for (const r of redirects) {
+    test(`${r.from} mène à ${r.to}`, async ({ page, request }) => {
+      const html = await (await request.get(r.from)).text();
+      expect(html).toContain(`url=${r.to}`);
+      expect(html).toContain(`rel="canonical" href="https://gamvou.github.io${r.to}"`);
+      await page.goto(r.from);
+      await page.waitForURL(`**${r.to}`);
+      await expect(page.locator('h1')).toHaveCount(1);
+    });
+  }
+});
+
+test.describe('changement de langue', () => {
+  for (const p of pairs) {
+    test(`${p.fr} et ${p.en}`, async ({ page }) => {
+      await page.goto(`${BASE}${p.fr}`);
+      await page.locator('a[hreflang="en"]').first().click();
+      await expect(page).toHaveURL(`${ORIGIN}${BASE}${p.en}`);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en-CA');
+      await page.locator('a[hreflang="fr"]').first().click();
+      await expect(page).toHaveURL(`${ORIGIN}${BASE}${p.fr}`);
+    });
+  }
+});
+
+test("lien actif du menu calculé à partir de l'URL", async ({ page }) => {
+  await page.goto(`${BASE}/recherche/`);
+  await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Recherche');
+  await page.goto(`${BASE}/projets/norlease/`);
+  await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Projets');
+  await page.goto(`${BASE}/en/education/`);
+  await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Education');
+});
+
+test("lien d'évitement et menu au clavier", async ({ page, isMobile }) => {
+  await page.goto(`${BASE}/`);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  if (!isMobile) return;
+  await page.goto(`${BASE}/`);
+  const menu = page.locator('#menu-toggle');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.nav-list')).toBeHidden();
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.nav-list a').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu).toBeFocused();
+});
+
+test('bouton de thème : bascule et mémorisation', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'light' });
+  const p = await context.newPage();
+  await p.goto(`${ORIGIN}${BASE}/`);
+  const bg = () => p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  expect(await bg()).toBe('rgb(247, 249, 248)');
+  await p.locator('#theme-toggle').click();
+  expect(await bg()).toBe('rgb(15, 23, 20)');
+  await p.reload();
+  expect(await bg()).toBe('rgb(15, 23, 20)');
+  await context.close();
+});
+
+test('thème sombre suivant le système', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'dark' });
+  const p = await context.newPage();
+  await p.goto(`${ORIGIN}${BASE}/`);
+  expect(await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(15, 23, 20)');
+  await context.close();
+});
+
+test('lisible et navigable sans JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
+  const p = await context.newPage();
+  await p.goto(`${ORIGIN}${BASE}/`);
+  await expect(p.locator('h1')).toBeVisible();
+  await expect(p.locator('.nav-list a').first()).toBeVisible();
+  await expect(p.locator('#menu-toggle')).toBeHidden();
+  await expect(p.locator('#theme-toggle')).toBeHidden();
+  await p.goto(`${ORIGIN}${BASE}/recherche/`);
+  await p.locator('details summary').first().click();
+  await expect(p.locator('pre code').first()).toContainText('@article');
+  await context.close();
+});
+
+test('copie de la référence BibTeX', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'permissions du presse-papiers propres à Chromium');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(`${BASE}/recherche/`);
+  await page.locator('details summary').first().click();
+  await page.getByRole('button', { name: 'Copier la référence BibTeX' }).first().click();
+  await expect(page.locator('[data-copy-status]').first()).toHaveText('Référence copiée');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('doi       = {10.1002/eng2.71186}');
+});
+
+test('le schéma du cycle de vie est un jeu de liens accessibles au clavier', async ({ page, isMobile }) => {
+  await page.goto(`${BASE}/`);
+  const group = page.locator(isMobile ? 'svg.lc-v' : 'svg.lc-h');
+  await expect(group).toBeVisible();
+  await expect(group.locator('title')).toHaveCount(1);
+  await expect(group.locator('desc')).toHaveCount(1);
+  const links = group.locator('a');
+  await expect(links).toHaveCount(2);
+  await expect(links.nth(0)).toHaveAttribute('href', `${BASE}/recherche/#verifai-2026`);
+  await expect(links.nth(1)).toHaveAttribute('href', `${BASE}/recherche/#fp16-mobilenetv3`);
+  await links.nth(0).focus();
+  await page.keyboard.press('Tab');
+  await expect(links.nth(1)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/recherche\/#fp16-mobilenetv3$/);
+});
+
+test('aucun texte provisoire ni formule proscrite', async ({ page }) => {
+  const banned = [/lorem/i, /à venir/i, /coming soon/i, /todo/i, /passionn/i, /innovant/i, /à la pointe/i, /de bout en bout/i, /solutions? robustes?/i, /au croisement/i, /tirer parti/i, /cutting-edge/i, /leverag/i, /seamless/i, /robust solution/i, /\bdelve/i, /at the intersection/i, /prestigieu/i, /compétitiv/i, /—/, /–/];
+  for (const p of allPages) {
+    await page.goto(p.path);
+    const text = await page.locator('body').innerText();
+    for (const re of banned) expect(text, `${p.path} contient ${re}`).not.toMatch(re);
+  }
+});
+
+test('faits écartés ou à ne pas publier', async ({ page }) => {
+  for (const p of allPages) {
+    await page.goto(p.path);
+    const text = await page.locator('body').innerText();
+    for (const forbidden of ['Alain', 'Girard', 'Villebremier', 'Taklai', 'email.com', '400+', '400 ', 'Customer Revenue', 'ACM Computing Surveys']) {
+      expect(text, `${p.path} contient « ${forbidden} »`).not.toContain(forbidden);
+    }
+  }
+});

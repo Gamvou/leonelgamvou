@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/leonel-portrait.jpg';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className } = Astro.props;
+---
+
+<div class:list={['portrait', className]}>
+  <Image
+    src={portrait}
+    alt={ui[locale].photoAlt}
+    width={320}
+    height={400}
+    widths={[160, 240, 320, 480]}
+    sizes="(min-width: 768px) 17rem, 9rem"
+    format="webp"
+    quality={80}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+</div>
+
+<style>
+  .portrait {
+    width: 9rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background: #fff;
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 768px) {
+    .portrait {
+      width: 17rem;
+    }
+  }
+</style>

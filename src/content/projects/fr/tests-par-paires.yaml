@@ -1,0 +1,17 @@
+order: 3
+urlSlug: tests-par-paires
+kind: testing
+featured: false
+title: Générateur de tests combinatoires par paires
+summary: Algorithme glouton en Java qui ramène 24 combinaisons à 12 cas de test tout en couvrant 100 % des paires.
+description: "Générateur de tests par paires en Java : un algorithme glouton réduit un espace de 24 combinaisons à 12 cas de test, avec une couverture complète des paires."
+stack: [Java, algorithme glouton, scripts shell]
+context: >-
+  Le test par paires (pairwise) vérifie que chaque couple de valeurs de deux paramètres apparaît au moins une fois dans les cas de test, au lieu d'exécuter toutes les combinaisons. J'ai programmé en Java un algorithme glouton de génération de tests par paires (t = 2).
+decisions:
+  - title: Choisir un algorithme glouton
+    detail: Un algorithme glouton choisit les cas de test étape par étape, au lieu de chercher la solution minimale.
+  - title: Automatiser l'exécution
+    detail: Un script shell lance les cas de test générés.
+result: Un espace de paramètres de 24 combinaisons est réduit à 12 cas de test, avec une couverture de 100 % des paires.
+links: []

@@ -1,0 +1,53 @@
+import type { Locale } from './routes';
+
+export interface Ui {
+  htmlLang: string;
+  skip: string;
+  menu: string;
+  mainNav: string;
+  nav: { projects: string; experience: string; research: string; education: string; awards: string };
+  themeToggle: string;
+  languageSwitch: { code: string; label: string; hreflang: string };
+  homeLabel: string;
+  contact: string;
+  contactIntro: string;
+  emailLabel: string;
+  links: { github: string; linkedin: string; scholar: string };
+  slides: string;
+  photoAlt: string;
+}
+
+export const ui: Record<Locale, Ui> = {
+  fr: {
+    htmlLang: 'fr-CA',
+    skip: 'Aller au contenu',
+    menu: 'Menu',
+    mainNav: 'Navigation principale',
+    nav: { projects: 'Projets', experience: 'Expérience', research: 'Recherche', education: 'Formation', awards: 'Distinctions' },
+    themeToggle: 'Changer le thème clair ou sombre',
+    languageSwitch: { code: 'EN', label: 'EN, read this page in English', hreflang: 'en' },
+    homeLabel: 'Leonel Gamvou Tak-lai, accueil',
+    contact: 'Contact',
+    contactIntro: 'Pour un poste, un stage ou une collaboration de recherche, écrivez-moi.',
+    emailLabel: 'Courriel',
+    links: { github: 'GitHub', linkedin: 'LinkedIn', scholar: 'Google Scholar' },
+    slides: 'Diapositives (PDF)',
+    photoAlt: 'Portrait de Leonel Gamvou Tak-lai',
+  },
+  en: {
+    htmlLang: 'en-CA',
+    skip: 'Skip to content',
+    menu: 'Menu',
+    mainNav: 'Main navigation',
+    nav: { projects: 'Projects', experience: 'Experience', research: 'Research', education: 'Education', awards: 'Awards' },
+    themeToggle: 'Switch between light and dark theme',
+    languageSwitch: { code: 'FR', label: 'FR, lire cette page en français', hreflang: 'fr' },
+    homeLabel: 'Leonel Gamvou Tak-lai, home',
+    contact: 'Contact',
+    contactIntro: 'For a position, an internship or a research collaboration, write to me.',
+    emailLabel: 'Email',
+    links: { github: 'GitHub', linkedin: 'LinkedIn', scholar: 'Google Scholar' },
+    slides: 'Slides (PDF)',
+    photoAlt: 'Portrait of Leonel Gamvou Tak-lai',
+  },
+};

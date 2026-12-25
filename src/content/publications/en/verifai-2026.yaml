@@ -1,0 +1,23 @@
+anchor: verifai-2026
+date: "2026-10"
+type: workshop
+title: "Trustworthy Machine Learning Across the Lifecycle: A Synthesis of Current Methods"
+authors: [Leonel Gamvou Tak-lai, Jonathan Roy, Sylvain Hallé, Fehmi Jaafar]
+venue: "VERIFAI 2026, The interplay between AI and Formal Verification. Villebrumier, France"
+status: Presented on 8 to 11 March 2026. Accepted in October 2026 after the corrections requested by the reviewers. To appear in Springer LNCS.
+summary: >-
+  We survey the verification and validation methods applied to AI systems and place them along the machine learning lifecycle defined by ISO/IEC 23053. Of 56 papers found, 32 were analysed in depth. Work concentrates after training and on robustness. Few studies address data and modelling, and formal verification applied to AI remains little studied.
+slides: Gamvou_Presentation_Workshop_VERIFAI.pdf
+links:
+  - label: Workshop page
+    href: https://www.laser-foundation.org/verifai-2026-provisional-program/#paper-27
+bibtex: |-
+  @inproceedings{gamvoutaklai2026trustworthy,
+    author    = {Gamvou Tak-lai, Leonel and Roy, Jonathan and Hall{\'e}, Sylvain and Jaafar, Fehmi},
+    title     = {Trustworthy Machine Learning Across the Lifecycle: A Synthesis of Current Methods},
+    booktitle = {VERIFAI 2026: The interplay between AI and Formal Verification},
+    series    = {Lecture Notes in Computer Science},
+    publisher = {Springer},
+    year      = {2026},
+    note      = {To appear}
+  }

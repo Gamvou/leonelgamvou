@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="rule-top mt-20">
+  <div class="wrap py-10 grid gap-6 md:grid-cols-[1fr_auto] md:gap-16">
+    <div>
+      <h2>{t.contact}</h2>
+      <p class="mt-2 max-w-[48ch] muted">{t.contactIntro}</p>
+      <p class="mt-4 text-lg"><a class="inline-flex min-h-11 items-center" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <ul class="list-none p-0 m-0 flex flex-wrap gap-x-6 md:flex-col md:gap-x-0">
+      <li><a class="inline-flex min-h-11 items-center" href={site.links.github}>{t.links.github}</a></li>
+      <li><a class="inline-flex min-h-11 items-center" href={site.links.linkedin}>{t.links.linkedin}</a></li>
+      <li><a class="inline-flex min-h-11 items-center" href={site.links.scholar}>{t.links.scholar}</a></li>
+    </ul>
+  </div>
+  <p class="wrap pb-8 text-sm muted">© {year} {site.name} · {site.location}</p>
+</footer>

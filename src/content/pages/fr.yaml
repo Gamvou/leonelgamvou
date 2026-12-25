@@ -1,0 +1,100 @@
+home:
+  title: "Leonel Gamvou Tak-lai · Vérification de systèmes d'IA"
+  description: "Étudiant à la maîtrise en informatique à l'UQAC. Recherche sur la vérification et la validation des systèmes d'IA, développement web full-stack en production."
+  positioning: "Maîtrise en informatique à l'UQAC · Vérification et validation de systèmes d'IA · Développement web full-stack"
+  pitch:
+    - "Je cherche à établir ce que l'on peut réellement garantir d'un système d'apprentissage automatique avant de lui confier une décision. À l'UQAC, ma maîtrise porte sur la vérification et la validation de ces systèmes, de la collecte des données jusqu'au déploiement. Je conçois aussi des applications web, dont une plateforme de location que j'ai cofondée."
+  ctaProjects: Voir les projets
+  ctaContact: Me contacter
+  signature:
+    heading: "Où se situent mes travaux dans le cycle de vie d'un système d'IA"
+    intro: "La norme ISO/IEC 23053 décrit le cycle de vie d'un système d'apprentissage automatique. Dans la synthèse présentée à VERIFAI, nous regroupons ses étapes en trois segments."
+    description: "Schéma en trois segments successifs : avant l'entraînement, entraînement, après l'entraînement. La synthèse VERIFAI 2026 couvre les trois segments. L'étude de quantification FP16 se situe après l'entraînement."
+    segments:
+      before:
+        title: "Avant l'entraînement"
+        detail: "Étapes A à C : acquisition et préparation des données"
+      training:
+        title: Entraînement
+        detail: "Étape D : modélisation"
+      after:
+        title: "Après l'entraînement"
+        detail: "Étapes E à G : vérification et validation, déploiement, exploitation"
+    synthesis: "Synthèse VERIFAI 2026"
+    fp16: "Quantification FP16"
+  featuredHeading: Projets en production
+  allProjects: Tous les projets
+  latestHeading: Publication la plus récente
+  allResearch: Toute la recherche
+  availabilityHeading: Postes recherchés
+  availability:
+    - label: Fin de la maîtrise
+      value: Mars 2027 (prévue)
+    - label: Postes
+      value: "Développeur web full-stack, ingénieur logiciel, vérification, validation et test de logiciels"
+projects:
+  title: Projets
+  description: "Trois études de cas : NorLease, une plateforme de gestion de logements étudiants et un générateur de tests par paires."
+  intro: "Pour chaque projet : le problème, les décisions techniques et le résultat. Les rôles et les dates se trouvent dans la page Expérience."
+  stackLabel: Technologies
+  contextHeading: Contexte
+  constraintsHeading: Contraintes
+  decisionsHeading: Décisions techniques
+  resultHeading: Résultat
+  backToList: Tous les projets
+  caseStudy: Étude de cas
+  reasonLabel: Raison
+  readCase: Lire l'étude de cas
+  kinds:
+    web: Application web
+    testing: Test logiciel
+experience:
+  title: Expérience
+  description: "Parcours de Leonel Gamvou Tak-lai : cofondateur de NorLease, développeur full-stack pigiste et trois stages au Cameroun."
+  intro: "Rôles, lieux et dates, du plus récent au plus ancien. Les études de cas techniques sont dans la page Projets."
+  projectLink: Lire l'étude de cas
+research:
+  title: Recherche
+  description: "Axes de recherche et publications de Leonel Gamvou Tak-lai : vérification et validation des systèmes d'IA, VERIFAI 2026, Engineering Reports."
+  intro: "À l'UQAC, je travaille sur la vérification et la validation (V&V) des systèmes d'IA. La vérification contrôle qu'un système respecte ses exigences, la validation contrôle qu'il répond au besoin réel."
+  axesHeading: Axes de recherche
+  axes:
+    - Génie logiciel
+    - Vérification et validation des systèmes d'IA et d'apprentissage automatique
+    - Vérification formelle et spécification des exigences des systèmes
+    - Méthodes de test logiciel et assurance qualité
+    - Apprentissage profond pour la vision par ordinateur et la détection d'objets
+    - Propriétés de confiance et explicabilité des systèmes d'IA
+  publicationsHeading: Publications
+  authorsLabel: Auteurs
+  copyBibtex: Copier la référence BibTeX
+  copied: Référence copiée
+  bibtexSummary: Afficher la référence BibTeX
+education:
+  title: Formation
+  description: "Formation de Leonel Gamvou Tak-lai : maîtrise en informatique à l'UQAC, maîtrise en génie informatique au PAUSTI, baccalauréat et DUT à l'IUT de Ngaoundéré."
+  intro: "Deux maîtrises, un baccalauréat et un diplôme universitaire de technologie, en informatique et en génie logiciel."
+  languagesHeading: Langues
+  languages:
+    - name: Français
+      level: maîtrise
+    - name: Anglais
+      level: maîtrise
+    - name: Italien
+      level: CELI, niveau B2
+awards:
+  title: Distinctions
+  description: "Bourses et communications scientifiques de Leonel Gamvou Tak-lai : bourse de l'Union africaine, bourse du LIF, VERIFAI 2026."
+  intro: "Les financements de mes études et mes communications scientifiques."
+  fundingHeading: Bourses et financements
+  certificationsHeading: Attestations et certifications
+  talksHeading: Communications scientifiques
+  seePublication: Voir la publication
+  organisation: Organisme
+  programme: Programme
+  period: Période
+  amount: Montant
+notFound:
+  title: Page introuvable
+  message: "Cette page n'existe pas ou a été déplacée."
+  back: Retour à l'accueil

@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
+import { assetUrl, locales, routeUrl, type Locale, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  slugs?: Partial<Record<Locale, string>> | undefined;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { locale, routeKey, slugs, title, description, jsonLd = [], type = 'website', noindex = false } = Astro.props;
+const t = ui[locale];
+const absolute = (path: string): string => new URL(path, Astro.site).href;
+const canonical = absolute(routeUrl(locale, routeKey, slugs?.[locale]));
+const alternates = locales.map((l) => ({ locale: l, href: absolute(routeUrl(l, routeKey, slugs?.[l])) }));
+const icon32 = await getImage({ src: logo, width: 64, height: 64, format: 'png' });
+const icon180 = await getImage({ src: logo, width: 180, height: 180, format: 'png' });
+const ogImage = absolute(assetUrl('og.png'));
+const analytics = site.analytics;
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+    <link rel="icon" type="image/png" sizes="64x64" href={icon32.src} />
+    <link rel="apple-touch-icon" href={icon180.src} />
+    <link rel="sitemap" href={assetUrl('sitemap-index.xml')} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.htmlLang.replace('-', '_')} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+        } catch (e) {}
+      })();
+    </script>
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {
+      analytics && analytics.provider === 'goatcounter' && (
+        <script is:inline async data-goatcounter={`https://${analytics.code}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />
+      )
+    }
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t.skip}</a>
+    <SiteHeader locale={locale} routeKey={routeKey} slugs={slugs} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.75rem 1rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    border-radius: 0.25rem;
+  }
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

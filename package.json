@@ -1,16 +1,36 @@
 {
   "name": "leonel-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Static portfolio site",
+  "type": "module",
+  "description": "Portfolio bilingue de Leonel Gamvou Tak-lai (Astro, sortie statique)",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "lint:html": "html-validate *.html",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint:html": "html-validate \"dist/**/*.html\"",
     "test:e2e": "playwright test",
-    "test": "npm run lint:html && npm run test:e2e"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "test": "npm run check && npm run build && npm run lint:html && npm run test:e2e"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "html-validate": "^11.30.0",
-    "http-server": "^14.1.1"
+    "lighthouse": "^13.9.1",
+    "typescript": "^6.0.3"
   }
 }

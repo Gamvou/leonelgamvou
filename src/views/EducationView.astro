@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import type { Locale } from '../i18n/routes';
+import { byStartDesc, inLocale, pageCopy, typo } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await pageCopy(locale);
+const c = copy.education;
+const t = (s: string) => typo(s, locale);
+const entries = (await inLocale('education', locale)).sort(byStartDesc);
+---
+
+<BaseLayout locale={locale} routeKey="education" title={`${c.title} · Leonel Gamvou Tak-lai`} description={t(c.description)}>
+  <PageHeader title={c.title} intro={t(c.intro)} />
+  <ol class="wrap pb-6">
+    {
+      entries.map((entry) => (
+        <li class="rule-top py-7 first:border-t-0 first:pt-0">
+          <article>
+            <h2 class="max-w-[34ch] text-[1.3rem]">{t(entry.data.degree)}</h2>
+            <p class="mt-1">{t(entry.data.school)}</p>
+            <p class="mt-1 muted">{t([entry.data.place, entry.data.period].join(' · '))}</p>
+            {entry.data.note && <p class="prose-serif mt-2">{t(entry.data.note)}</p>}
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+  <section class="wrap rule-top mt-6 pt-10" aria-labelledby="langs">
+    <h2 id="langs">{c.languagesHeading}</h2>
+    <ul class="mt-4 list-none p-0">{c.languages.map((l) => <li class="py-1"><span class="font-semibold">{l.name}</span>{locale === 'fr' ? '\u00A0' : ''}: {l.level}</li>)}</ul>
+  </section>
+</BaseLayout>

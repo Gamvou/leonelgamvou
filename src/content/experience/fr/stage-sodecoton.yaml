@@ -1,0 +1,9 @@
+start: "2020-01"
+role: Stage de diplôme universitaire de technologie en génie informatique
+org: SODECOTON
+place: Garoua, Cameroun
+period: "2020"
+duration: 2 mois
+summary: Les stages répartis entre les départements de la SODECOTON n'avaient aucun système central de suivi. Nous avons conçu et déployé une application web de gestion des stages, utilisée par tous les départements. Elle gère l'affectation des stagiaires aux superviseurs, le suivi d'avancement et les évaluations.
+stack: [CodeIgniter, PHP, JavaScript, MySQL, Bootstrap]
+logo: sodecoton

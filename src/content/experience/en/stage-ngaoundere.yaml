@@ -1,0 +1,9 @@
+start: "2021-01"
+role: Bachelor's internship in software engineering
+org: University Social Services Centers
+place: Ngaoundéré, Cameroon
+period: "2021"
+duration: 3 months
+summary: The student residence of the University of Ngaoundéré managed its housing by hand, which weighed on staff. I designed and built a housing management web application, from specification to validation and testing. It reduced administrative work and sped up daily operations.
+stack: [Laravel, Bootstrap, jQuery, MySQL]
+logo: univ-ngaoundere
