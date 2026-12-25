@@ -18,7 +18,7 @@ try {
   let failed = false;
   const rows = [];
   for (const path of pages) {
-    const result = await lighthouse(`${origin}${base}${path}`, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: categories });
+    const result = await lighthouse(`${origin}${base}${path}`, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: categories, blockedUrlPatterns: ['*://gc.zgo.at/*', '*://*.goatcounter.com/*'] });
     const lhr = result?.lhr;
     if (!lhr) throw new Error(`Pas de résultat pour ${path}`);
     const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, v.score ?? 0]));

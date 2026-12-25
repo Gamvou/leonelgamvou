@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, newContext, test } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { allPages } from './pages';
 
@@ -42,7 +42,7 @@ test('zones tactiles d\'au moins 44 px sur mobile', async ({ page }) => {
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`accessibilité WCAG 2.2 AA (axe), thème ${scheme}`, async ({ browser }, testInfo) => {
-    const context = await browser.newContext({ colorScheme: scheme, ...(testInfo.project.use.viewport ? { viewport: testInfo.project.use.viewport } : {}), ...(testInfo.project.use.isMobile ? { isMobile: true, hasTouch: true } : {}) });
+    const context = await newContext(browser, { colorScheme: scheme, ...(testInfo.project.use.viewport ? { viewport: testInfo.project.use.viewport } : {}), ...(testInfo.project.use.isMobile ? { isMobile: true, hasTouch: true } : {}) });
     const page = await context.newPage();
     for (const p of allPages) {
       await page.goto(`http://127.0.0.1:4321${p.path}`);
@@ -54,7 +54,7 @@ for (const scheme of ['light', 'dark'] as const) {
 }
 
 test('respect de prefers-reduced-motion', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const context = await newContext(browser, { reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/leonelgamvou/');
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');

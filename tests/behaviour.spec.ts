@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, newContext, test } from './fixtures';
 import { BASE, allPages, pairs, redirects } from './pages';
 
 const ORIGIN = 'http://127.0.0.1:4321';
@@ -59,7 +59,7 @@ test("lien d'évitement et menu au clavier", async ({ page, isMobile }) => {
 });
 
 test('bouton de thème : bascule et mémorisation', async ({ browser }) => {
-  const context = await browser.newContext({ colorScheme: 'light' });
+  const context = await newContext(browser, { colorScheme: 'light' });
   const p = await context.newPage();
   await p.goto(`${ORIGIN}${BASE}/`);
   const bg = () => p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
@@ -72,7 +72,7 @@ test('bouton de thème : bascule et mémorisation', async ({ browser }) => {
 });
 
 test('thème sombre suivant le système', async ({ browser }) => {
-  const context = await browser.newContext({ colorScheme: 'dark' });
+  const context = await newContext(browser, { colorScheme: 'dark' });
   const p = await context.newPage();
   await p.goto(`${ORIGIN}${BASE}/`);
   expect(await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(15, 23, 20)');
@@ -80,7 +80,7 @@ test('thème sombre suivant le système', async ({ browser }) => {
 });
 
 test('lisible et navigable sans JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
+  const context = await newContext(browser, { javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
   const p = await context.newPage();
   await p.goto(`${ORIGIN}${BASE}/`);
   await expect(p.locator('h1')).toBeVisible();
