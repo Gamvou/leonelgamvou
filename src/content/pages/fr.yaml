@@ -66,9 +66,6 @@ research:
     - Propriétés de confiance et explicabilité des systèmes d'IA
   publicationsHeading: Publications
   authorsLabel: Auteurs
-  copyBibtex: Copier la référence BibTeX
-  copied: Référence copiée
-  bibtexSummary: Afficher la référence BibTeX
 education:
   title: Formation
   description: "Formation de Leonel Gamvou Tak-lai : maîtrise en informatique à l'UQAC, maîtrise en génie informatique au PAUSTI, baccalauréat et DUT à l'IUT de Ngaoundéré."

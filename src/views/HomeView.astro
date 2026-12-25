@@ -79,7 +79,7 @@ const verifai = publications.find((p) => p.data.anchor === 'verifai-2026');
       <section class="wrap rule-top py-12" aria-labelledby="latest-h">
         <h2 id="latest-h">{h.latestHeading}</h2>
         <div class="mt-6">
-          <PublicationEntry publication={latest} locale={locale} copyLabel={copy.research.copyBibtex} copiedLabel={copy.research.copied} bibtexSummary={copy.research.bibtexSummary} authorsLabel={copy.research.authorsLabel} />
+          <PublicationEntry publication={latest} locale={locale} authorsLabel={copy.research.authorsLabel} />
         </div>
         <p class="mt-2"><a class="inline-flex min-h-11 items-center" href={routeUrl(locale, 'research')}>{h.allResearch}</a></p>
       </section>

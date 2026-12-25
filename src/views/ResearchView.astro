@@ -54,7 +54,7 @@ const articles = publications.map((entry) => {
   <section class="wrap rule-top mt-10 pt-10 pb-6" aria-labelledby="pubs">
     <h2 id="pubs">{c.publicationsHeading}</h2>
     <div class="mt-6">
-      {publications.map((publication) => <PublicationEntry publication={publication} locale={locale} copyLabel={c.copyBibtex} copiedLabel={c.copied} bibtexSummary={c.bibtexSummary} authorsLabel={c.authorsLabel} />)}
+      {publications.map((publication) => <PublicationEntry publication={publication} locale={locale} authorsLabel={c.authorsLabel} />)}
     </div>
   </section>
 </BaseLayout>

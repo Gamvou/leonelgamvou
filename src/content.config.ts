@@ -80,7 +80,6 @@ const publications = defineCollection({
       slides: z.string().optional(),
       journal: z.object({ name: z.string(), volume: z.string(), issue: z.string() }).strict().optional(),
       links: z.array(link).default([]),
-      bibtex: z.string(),
     })
     .strict(),
 });
@@ -147,9 +146,6 @@ const pages = defineCollection({
           axes: z.array(z.string()),
           publicationsHeading: z.string(),
           authorsLabel: z.string(),
-          copyBibtex: z.string(),
-          copied: z.string(),
-          bibtexSummary: z.string(),
         })
         .strict(),
       education: pageMeta.extend({ languagesHeading: z.string(), languages: z.array(z.object({ name: z.string(), level: z.string() }).strict()) }).strict(),

@@ -66,9 +66,6 @@ research:
     - Trustworthiness properties and explainability of AI systems
   publicationsHeading: Publications
   authorsLabel: Authors
-  copyBibtex: Copy the BibTeX reference
-  copied: Reference copied
-  bibtexSummary: Show the BibTeX reference
 education:
   title: Education
   description: "Education of Leonel Gamvou Tak-lai: MSc in Computer Science at UQAC, MSc in Computer Engineering at PAUSTI, bachelor's degree and technical diploma at IUT Ngaoundéré."
