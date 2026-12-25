@@ -1,7 +1,7 @@
 home:
   title: "Leonel Gamvou Tak-lai · Verification of AI systems"
   description: "MSc Computer Science student at UQAC. Research on the verification and validation of AI systems, and production full-stack web development."
-  positioning: "MSc Computer Science at UQAC · Verification and validation of AI systems · Full-stack web development"
+  positioning: "MSc Computer Science at UQAC · V&V of AI systems · Full-stack web development"
   pitch:
     - "I study what can actually be guaranteed about a machine learning system before anyone relies on its decisions. My master's research at UQAC covers the verification and validation of these systems, from data collection to deployment. I also build web applications, including a rental platform I co-founded."
   ctaProjects: See the projects
