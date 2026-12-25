@@ -138,3 +138,63 @@ test('faits écartés ou à ne pas publier', async ({ page }) => {
     }
   }
 });
+
+test.describe("logos des organismes (page Distinctions)", () => {
+  const cases = [
+    { path: `${BASE}/distinctions/`, alts: ["Logo de l'Union africaine", "Logo du Laboratoire d'informatique formelle (LIF), UQAC"] },
+    { path: `${BASE}/en/awards/`, alts: ['African Union logo', 'Logo of the Formal Computing Laboratory (LIF), UQAC'] },
+  ];
+  for (const c of cases) {
+    test(`${c.path} : deux logos, même hauteur, texte alternatif`, async ({ page }) => {
+      await page.goto(c.path);
+      const logos = page.locator('.org-logo img');
+      await expect(logos).toHaveCount(2);
+      const alts = await logos.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')));
+      expect(alts).toEqual(c.alts);
+      // chargés, locaux (aucune image externe) et de même hauteur
+      await logos.evaluateAll(async (imgs) => {
+        const all = imgs as HTMLImageElement[];
+        all.forEach((i) => (i.loading = 'eager'));
+        await Promise.all(all.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = () => r(null); }))));
+      });
+      const info = await logos.evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => ({ src: i.currentSrc, ok: i.naturalWidth > 0, h: Math.round(i.getBoundingClientRect().height), w: i.getBoundingClientRect().width, nw: i.naturalWidth, nh: i.naturalHeight })));
+      for (const i of info) {
+        expect(i.ok).toBe(true);
+        expect(new URL(i.src).host).toBe('127.0.0.1:4321');
+        // proportions respectées
+        expect(Math.abs(i.w / i.h - i.nw / i.nh)).toBeLessThan(0.05);
+      }
+      expect(new Set(info.map((i) => i.h)).size).toBe(1);
+    });
+
+    test(`${c.path} : logos alignés avec le titre et sans débordement`, async ({ page, isMobile }) => {
+      await page.goto(c.path);
+      const awards = page.locator('article.award');
+      const first = awards.first();
+      const tile = first.locator('.org-logo');
+      const title = first.locator('h3');
+      const t = await tile.boundingBox();
+      const h = await title.boundingBox();
+      if (!t || !h) throw new Error('éléments introuvables');
+      if (isMobile) {
+        // sur mobile, le logo est au-dessus du titre, au même bord gauche : le texte n'est pas décalé
+        expect(t.y + t.height).toBeLessThanOrEqual(h.y + 1);
+        expect(Math.abs(t.x - h.x)).toBeLessThanOrEqual(1);
+      } else {
+        // sur ordinateur, le haut du logo est aligné avec le haut du titre
+        expect(Math.abs(t.y - h.y)).toBeLessThanOrEqual(4);
+        expect(t.x + t.width).toBeLessThanOrEqual(h.x);
+      }
+      // la colonne de texte démarre au même endroit pour toutes les distinctions
+      const xs = await awards.locator('h3').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+      if (!isMobile) expect(new Set(xs).size).toBe(1);
+      else expect(new Set(xs).size).toBe(1);
+    });
+  }
+
+  test('aucun logo pour VerifAI (pas de logo officiel autonome)', async ({ page }) => {
+    await page.goto(`${BASE}/distinctions/`);
+    const talk = page.locator('article.award', { hasText: 'VERIFAI 2026' });
+    await expect(talk.locator('img')).toHaveCount(0);
+  });
+});

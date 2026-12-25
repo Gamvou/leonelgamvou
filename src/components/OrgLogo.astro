@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import africanUnion from '../assets/logos/orgs/african-union.png';
+import lif from '../assets/logos/orgs/lif.png';
+
+interface Props {
+  name: 'african-union' | 'lif';
+  alt: string;
+}
+
+/** `dark` : logo publié avec du texte blanc, il lui faut un fond sombre. Les logos ne sont jamais recolorés. */
+const logos = {
+  'african-union': { image: africanUnion, tile: 'light' },
+  lif: { image: lif, tile: 'dark' },
+} as const;
+const { name, alt } = Astro.props;
+const { image, tile } = logos[name];
+const height = 40;
+const width = Math.round((image.width / image.height) * height);
+---
+
+<span class="org-logo" data-tile={tile}>
+  <Image src={image} alt={alt} height={height} width={width} densities={[1, 2]} format="png" loading="lazy" />
+</span>
+
+<style>
+  .org-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.25rem;
+    max-width: 100%;
+  }
+  .org-logo[data-tile='light'] {
+    background: #fff;
+  }
+  .org-logo[data-tile='dark'] {
+    background: #14201c;
+  }
+  .org-logo img {
+    display: block;
+    height: 2.5rem;
+    width: auto;
+    max-width: 100%;
+  }
+</style>

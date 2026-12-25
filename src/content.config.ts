@@ -96,6 +96,8 @@ const awards = defineCollection({
       amount: z.string().optional(),
       description: z.string(),
       publication: z.string().optional(),
+      logo: z.enum(['african-union', 'lif']).optional(),
+      logoAlt: z.string().optional(),
     })
     .strict(),
 });
