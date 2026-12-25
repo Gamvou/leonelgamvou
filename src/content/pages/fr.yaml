@@ -1,7 +1,7 @@
 home:
   title: "Leonel Gamvou Tak-lai · Vérification de systèmes d'IA"
   description: "Étudiant à la maîtrise en informatique à l'UQAC. Recherche sur la vérification et la validation des systèmes d'IA, développement web full-stack en production."
-  positioning: "Maîtrise en informatique à l'UQAC · Vérification et validation de systèmes d'IA · Développement web full-stack"
+  positioning: "Maîtrise en informatique à l'UQAC · V&V de systèmes d'IA · Développement web full-stack"
   pitch:
     - "Je cherche à établir ce que l'on peut réellement garantir d'un système d'apprentissage automatique avant de lui confier une décision. À l'UQAC, ma maîtrise porte sur la vérification et la validation de ces systèmes, de la collecte des données jusqu'au déploiement. Je conçois aussi des applications web, dont une plateforme de location que j'ai cofondée."
   ctaProjects: Voir les projets
