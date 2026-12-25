@@ -1,0 +1,9 @@
+start: "2026-01"
+role: Développeur web full-stack
+org: Pigiste
+place: Chicoutimi, Saguenay, Québec
+period: Janvier à octobre 2026
+duration: 10 mois
+summary: "Mandat pour un propriétaire privé : conception et mise en production d'une application de gestion de logements étudiants, de l'analyse des besoins au déploiement."
+stack: [Next.js, Prisma, Supabase, PostgreSQL, Tailwind CSS]
+projectSlug: logements-etudiants

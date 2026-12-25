@@ -1,0 +1,24 @@
+order: 1
+urlSlug: norlease
+kind: web
+featured: true
+title: NorLease
+summary: Plateforme de location où chaque annonce est vérifiée avant sa mise en ligne, cofondée pour couvrir le Québec et l'Ontario.
+description: Étude de cas NorLease, plateforme de location au Québec et en Ontario où chaque annonce est vérifiée avant publication. Next.js, TypeScript, Drizzle ORM.
+role: Cofondateur et ingénieur logiciel
+period: Depuis septembre 2026
+stack: [Next.js, TypeScript, Drizzle ORM, Cloudflare R2]
+context: >-
+  Au Saguenay et dans le nord de l'Ontario, les annonces de location sont dispersées entre les réseaux sociaux et les sites de petites annonces, et rien ne permet de repérer facilement les arnaques. Nous avons cofondé NorLease pour y répondre. Je couvre le Saguenay et le nord du Québec, mon cofondateur couvre North Bay et le nord de l'Ontario. En réunissant nos deux territoires, la plateforme s'étend au Québec et à l'Ontario. J'ai développé le produit depuis zéro, comme premier ingénieur logiciel.
+decisions:
+  - title: Vérifier chaque annonce avant publication
+    detail: Une annonce n'est visible qu'après avoir été vérifiée.
+    reason: Les arnaques sont difficiles à repérer lorsque les annonces circulent sans contrôle.
+  - title: Déployer automatiquement à chaque fusion de code
+    detail: Un pipeline CI/CD (intégration et livraison continues) met chaque modification fusionnée en production sans intervention manuelle.
+  - title: Construire le socle applicatif dès le départ
+    detail: Authentification, migrations de base de données et outils d'administration, en Next.js et TypeScript avec Drizzle ORM. Cloudflare R2, un service de stockage d'objets, complète la pile.
+result: La plateforme est en ligne sur northlease.ca. Les utilisateurs y cherchent par ville, par école et par date d'emménagement, gratuitement.
+links:
+  - label: northlease.ca
+    href: https://northlease.ca

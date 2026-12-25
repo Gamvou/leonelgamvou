@@ -1,0 +1,9 @@
+start: "2020-01"
+role: Technical university diploma internship in computer engineering
+org: SODECOTON
+place: Garoua, Cameroon
+period: "2020"
+duration: 2 months
+summary: Internships spread across SODECOTON's departments had no central tracking system. We designed and deployed an internship management web application used by all departments. It handles the assignment of interns to supervisors, progress tracking and evaluations.
+stack: [CodeIgniter, PHP, JavaScript, MySQL, Bootstrap]
+logo: sodecoton

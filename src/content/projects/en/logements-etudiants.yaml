@@ -1,0 +1,25 @@
+order: 2
+urlSlug: student-housing-platform
+kind: web
+featured: true
+title: Student housing management platform
+summary: "A web application for a private landlord in Chicoutimi: payments, leases, documents and a map of available rooms."
+description: Case study of a student housing management platform in Chicoutimi, put into production in 2026. Next.js, Prisma, Supabase, PostgreSQL.
+role: Full-stack developer, freelance contract
+period: January to October 2026
+stack: [Next.js, Prisma, Supabase, PostgreSQL, Tailwind CSS]
+context: >-
+  A private landlord rents housing to students near UQAC and the Cégep de Chicoutimi. He asked me to design an application that brings together the management of tenants, leases and payments. I did the requirements analysis starting in January 2026, wrote the code from July, then delivered the final version to production.
+decisions:
+  - title: Automate rent payments
+    detail: Rent payments are generated automatically. Students pay by Interac, Wise or cash and receive reminders. The manager validates payments and lease renewals in one place.
+  - title: Put documents in the tenant portal
+    detail: Documents are generated automatically and can be read in a PDF viewer.
+  - title: Show the available rooms
+    detail: A photo gallery and an interactive map show the available rooms.
+  - title: Keep the technical layers separate
+    detail: A REST back end in Next.js, a PostgreSQL database hosted on Supabase, data access with Prisma and a front end in Tailwind CSS.
+result: The final version went into production in September and October 2026.
+links:
+  - label: Live site
+    href: https://alainchambregirard.ca/

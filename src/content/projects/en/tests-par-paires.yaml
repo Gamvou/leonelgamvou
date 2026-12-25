@@ -1,0 +1,17 @@
+order: 3
+urlSlug: pairwise-test-generator
+kind: testing
+featured: false
+title: Pairwise combinatorial test generator
+summary: A greedy algorithm in Java that brings 24 combinations down to 12 test cases while covering 100% of the pairs.
+description: "A pairwise test generator in Java: a greedy algorithm reduces a space of 24 combinations to 12 test cases with full pair coverage."
+stack: [Java, greedy algorithm, shell scripts]
+context: >-
+  Pairwise testing checks that every pair of values from two parameters appears at least once in the test cases, instead of running every combination. I programmed a greedy pairwise (t = 2) test generation algorithm in Java.
+decisions:
+  - title: Use a greedy algorithm
+    detail: A greedy algorithm picks test cases step by step instead of searching for the minimal solution.
+  - title: Automate execution
+    detail: A shell script runs the generated test cases.
+result: A parameter space of 24 combinations is reduced to 12 test cases, with 100% pair coverage.
+links: []

@@ -1,0 +1,192 @@
+---
+import { typo } from '../lib/content';
+import type { Locale } from '../i18n/routes';
+
+interface Segment {
+  title: string;
+  detail: string;
+}
+interface Props {
+  locale: Locale;
+  description: string;
+  heading: string;
+  segments: { before: Segment; training: Segment; after: Segment };
+  synthesis: string;
+  fp16: string;
+  synthesisHref: string;
+  fp16Href: string;
+}
+const { locale, description, heading, segments, synthesis, fp16, synthesisHref, fp16Href } = Astro.props;
+
+const wrap = (text: string, max: number): string[] => {
+  const lines: string[] = [];
+  let current = '';
+  for (const word of text.split(' ')) {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length > max && current) {
+      lines.push(current);
+      current = word;
+    } else current = next;
+  }
+  if (current) lines.push(current);
+  return lines;
+};
+const t = (s: string) => typo(s, locale);
+const list = [segments.before, segments.training, segments.after].map((s) => ({ title: t(s.title), detail: t(s.detail) }));
+
+// Disposition horizontale (viewBox 960 de large)
+const hBoxes = [
+  { x: 0, w: 340 },
+  { x: 360, w: 240 },
+  { x: 620, w: 340 },
+];
+const hMax = [34, 22, 34];
+const hLines = list.map((s, i) => wrap(s.detail, hMax[i] ?? 30));
+const hHeight = 38 + Math.max(...hLines.map((l) => l.length)) * 21 + 22;
+const hTop = 84;
+const hBottom = hTop + hHeight;
+const hViewH = hBottom + 84;
+
+// Disposition verticale (viewBox 340 de large)
+const vX = 40;
+const vW = 300;
+let y = 82;
+const vBoxes = list.map((s) => {
+  const lines = wrap(s.detail, 31);
+  const h = 38 + lines.length * 21 + 18;
+  const box = { y, h, lines };
+  y += h + 26;
+  return box;
+});
+const vLast = vBoxes[vBoxes.length - 1];
+const vEnd = vLast ? vLast.y + vLast.h : 0;
+const vViewH = vEnd + 90;
+---
+
+<figure class="lc">
+  <svg class="lc-h" viewBox={`0 0 960 ${hViewH}`} role="group" aria-labelledby="lc-h-title lc-h-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="lc-h-title">{heading}</title>
+    <desc id="lc-h-desc">{description}</desc>
+    <a href={synthesisHref}>
+      <rect class="hit" x="0" y="0" width="960" height="62" rx="4"></rect>
+      <text class="t-link" x="8" y="28">{t(synthesis)}</text>
+      <path class="bracket" d="M2 62V46H958V62"></path>
+    </a>
+    {
+      hBoxes.map((b, i) => (
+        <g>
+          <rect class="seg" x={b.x} y={hTop} width={b.w} height={hHeight} rx="4"></rect>
+          <text class="t-title" x={b.x + 16} y={hTop + 32}>{list[i]?.title}</text>
+          {hLines[i]?.map((line, j) => <text class="t-detail" x={b.x + 16} y={hTop + 60 + j * 21}>{line}</text>)}
+        </g>
+      ))
+    }
+    <path class="arrow" d="M344 158h12m-5-5 5 5-5 5"></path>
+    <path class="arrow" d="M604 158h12m-5-5 5 5-5 5"></path>
+    <a href={fp16Href}>
+      <path class="bracket" d={`M790 ${hBottom}V${hBottom + 22}`}></path>
+      <rect class="hit pill" x="620" y={hBottom + 22} width="340" height="46" rx="4"></rect>
+      <text class="t-link" x="636" y={hBottom + 51}>{t(fp16)}</text>
+    </a>
+  </svg>
+
+  <svg class="lc-v" viewBox={`0 0 340 ${vViewH}`} role="group" aria-labelledby="lc-v-title lc-v-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="lc-v-title">{heading}</title>
+    <desc id="lc-v-desc">{description}</desc>
+    <a href={synthesisHref}>
+      <rect class="hit" x="0" y="0" width="340" height="50" rx="4"></rect>
+      <text class="t-link" x="12" y="31">{t(synthesis)}</text>
+      <path class="bracket" d={`M14 50V${vEnd}`}></path>
+    </a>
+    {
+      vBoxes.map((b, i) => (
+        <g>
+          <path class="bracket" d={`M14 ${b.y + 20}H${vX}`}></path>
+          <rect class="seg" x={vX} y={b.y} width={vW} height={b.h} rx="4"></rect>
+          <text class="t-title" x={vX + 14} y={b.y + 28}>{list[i]?.title}</text>
+          {b.lines.map((line, j) => <text class="t-detail" x={vX + 14} y={b.y + 54 + j * 21}>{line}</text>)}
+          {i < vBoxes.length - 1 && <path class="arrow" d={`M${vX + vW / 2} ${b.y + b.h + 4}v14m-5-5 5 5 5-5`}></path>}
+        </g>
+      ))
+    }
+    <a href={fp16Href}>
+      <path class="bracket" d={`M${vX + vW / 2} ${vEnd}V${vEnd + 20}`}></path>
+      <rect class="hit pill" x={vX} y={vEnd + 20} width={vW} height="50" rx="4"></rect>
+      <text class="t-link" x={vX + 14} y={vEnd + 51}>{t(fp16)}</text>
+    </a>
+  </svg>
+</figure>
+
+<style>
+  .lc {
+    margin: 0;
+  }
+  .lc svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .lc-h {
+    display: none !important;
+  }
+  .lc-v {
+    max-width: 24rem;
+  }
+  @media (min-width: 1024px) {
+    .lc-h {
+      display: block !important;
+    }
+    .lc-v {
+      display: none !important;
+    }
+  }
+  .seg {
+    fill: var(--surface);
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  .t-title {
+    fill: var(--ink);
+    font: 700 21px var(--font-sans);
+  }
+  .t-detail {
+    fill: var(--muted);
+    font: 400 15px var(--font-sans);
+  }
+  .t-link {
+    fill: var(--accent);
+    font: 600 18px var(--font-sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bracket,
+  .arrow {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+  a .bracket {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 3;
+  }
+  .pill {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  a:hover .t-link {
+    text-decoration-thickness: 2px;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible .hit {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+</style>

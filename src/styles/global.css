@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+/* Polices hébergées localement. font-display: optional évite tout décalage de mise en page :
+   les polices sont préchargées dans BaseLayout, et le texte reste en police système si elles tardent. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: optional;
+  src: url('@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url('@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f9f8;
+  --surface: #e3ece8;
+  --ink: #14201c;
+  --muted: #4f5f59;
+  --accent: #0b5d4b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f1714;
+    --surface: #18231f;
+    --ink: #e4ebe8;
+    --muted: #9dada6;
+    --accent: #74cbb0;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1714;
+  --surface: #18231f;
+  --ink: #e4ebe8;
+  --muted: #9dada6;
+  --accent: #74cbb0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-rule: color-mix(in srgb, var(--muted) 38%, transparent);
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2rem, 5.2vw, 3rem);
+  }
+  h2 {
+    font-size: clamp(1.45rem, 3vw, 1.75rem);
+  }
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  .prose-serif {
+    font-family: var(--font-serif);
+    max-width: 68ch;
+  }
+  .prose-serif p + p {
+    margin-top: 1em;
+  }
+  .rule-top {
+    border-top: 1px solid var(--color-rule);
+  }
+  /* Filet aligné sur le texte : il s'arrête aux marges internes du conteneur. */
+  .wrap.rule-top {
+    border-top: 0;
+    background-image: linear-gradient(var(--color-rule), var(--color-rule));
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: calc(100% - 2.5rem) 1px;
+  }
+  @media (min-width: 768px) {
+    .wrap.rule-top {
+      background-size: calc(100% - 4rem) 1px;
+    }
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--accent);
+  }
+  .btn-solid {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-outline {
+    color: var(--accent);
+    background: transparent;
+  }
+  .btn:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .js-only {
+    display: none;
+  }
+  .js .js-only {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

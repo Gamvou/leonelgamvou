@@ -1,0 +1,25 @@
+order: 2
+urlSlug: logements-etudiants
+kind: web
+featured: true
+title: Plateforme de gestion de logements étudiants
+summary: "Application web pour un propriétaire privé de Chicoutimi : paiements, baux, documents et carte des chambres disponibles."
+description: Étude de cas d'une plateforme de gestion de logements étudiants à Chicoutimi, mise en production en 2026. Next.js, Prisma, Supabase, PostgreSQL.
+role: Développeur full-stack, mandat de pigiste
+period: Janvier à octobre 2026
+stack: [Next.js, Prisma, Supabase, PostgreSQL, Tailwind CSS]
+context: >-
+  Un propriétaire privé loue des logements à des étudiants près de l'UQAC et du Cégep de Chicoutimi. Il m'a confié la conception d'une application qui regroupe la gestion des locataires, des baux et des paiements. J'ai réalisé l'analyse des besoins à partir de janvier 2026, écrit le code à partir de juillet, puis livré la version finale en production.
+decisions:
+  - title: Automatiser les paiements de loyer
+    detail: Les loyers sont générés automatiquement. Les étudiants paient par Interac, Wise ou comptant et reçoivent des rappels. Le gestionnaire valide les paiements et les renouvellements de bail au même endroit.
+  - title: Mettre les documents dans le portail locataire
+    detail: Les documents sont générés automatiquement et consultables dans une visionneuse PDF.
+  - title: Présenter les chambres disponibles
+    detail: Une galerie de photos et une carte interactive présentent les chambres disponibles.
+  - title: Séparer clairement les couches techniques
+    detail: Un back-end REST en Next.js, une base PostgreSQL hébergée sur Supabase, un accès aux données avec Prisma et un front-end en Tailwind CSS.
+result: La version finale a été mise en production en septembre et octobre 2026.
+links:
+  - label: Site en production
+    href: https://alainchambregirard.ca/

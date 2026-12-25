@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import { routeUrl, type Locale } from '../i18n/routes';
+import { inLocale, pageCopy, typo } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await pageCopy(locale);
+const c = copy.research;
+const t = (s: string) => typo(s, locale);
+const publications = (await inLocale('publications', locale)).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const pageUrl = new URL(routeUrl(locale, 'research'), Astro.site).href;
+const articles = publications.map((entry) => {
+  const p = entry.data;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    '@id': `${pageUrl}#${p.anchor}`,
+    name: p.title,
+    headline: p.title,
+    inLanguage: 'en',
+    author: p.authors.map((name) => ({ '@type': 'Person', name })),
+    url: `${pageUrl}#${p.anchor}`,
+    ...(p.doi ? { sameAs: `https://doi.org/${p.doi}`, identifier: p.doi } : {}),
+    ...(p.journal
+      ? {
+          datePublished: p.date,
+          publisher: { '@type': 'Organization', name: 'Wiley' },
+          isPartOf: {
+            '@type': 'PublicationIssue',
+            issueNumber: p.journal.issue,
+            isPartOf: {
+              '@type': 'PublicationVolume',
+              volumeNumber: p.journal.volume,
+              isPartOf: { '@type': 'Periodical', name: p.journal.name },
+            },
+          },
+        }
+      : { publisher: { '@type': 'Organization', name: 'Springer' } }),
+  };
+});
+---
+
+<BaseLayout locale={locale} routeKey="research" title={`${c.title} · Leonel Gamvou Tak-lai`} description={t(c.description)} jsonLd={articles}>
+  <PageHeader title={c.title} intro={t(c.intro)} />
+  <section class="wrap pb-6" aria-labelledby="axes">
+    <h2 id="axes">{c.axesHeading}</h2>
+    <ul class="prose-serif mt-4 list-disc pl-6">{c.axes.map((axis) => <li>{t(axis)}</li>)}</ul>
+  </section>
+  <section class="wrap rule-top mt-10 pt-10 pb-6" aria-labelledby="pubs">
+    <h2 id="pubs">{c.publicationsHeading}</h2>
+    <div class="mt-6">
+      {publications.map((publication) => <PublicationEntry publication={publication} locale={locale} copyLabel={c.copyBibtex} copiedLabel={c.copied} bibtexSummary={c.bibtexSummary} authorsLabel={c.authorsLabel} />)}
+    </div>
+  </section>
+</BaseLayout>

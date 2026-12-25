@@ -1,0 +1,30 @@
+anchor: fp16-mobilenetv3
+date: "2026-12"
+type: journal
+title: Impact of FP16 Quantization on MobileNetV3Large Performance for Mung Bean Defect Classification
+authors: [Leonel Gamvou Tak-lai, Lawrence Chege Ngugi, Cosmas Raymond Mutugi Kiruki]
+venue: Engineering Reports (Wiley), volume 8, issue 12, December 2026, e71186
+status: Published.
+summary: >-
+  We measure the effect of FP16 quantization (16-bit floating-point numbers) on the accuracy of a mung bean defect classifier. We fine-tuned MobileNetV3Large on a custom mung bean dataset and compared its performance with full-precision models.
+doi: 10.1002/eng2.71186
+journal:
+  name: Engineering Reports
+  volume: "8"
+  issue: "12"
+links:
+  - label: Full paper
+    href: https://onlinelibrary.wiley.com/doi/10.1002/eng2.71186
+bibtex: |-
+  @article{gamvoutaklai2026fp16,
+    author    = {Gamvou Tak-lai, Leonel and Ngugi, Lawrence Chege and Kiruki, Cosmas Raymond Mutugi},
+    title     = {Impact of FP16 Quantization on MobileNetV3Large Performance for Mung Bean Defect Classification},
+    journal   = {Engineering Reports},
+    publisher = {Wiley},
+    volume    = {8},
+    number    = {12},
+    pages     = {e71186},
+    month     = dec,
+    year      = {2026},
+    doi       = {10.1002/eng2.71186}
+  }

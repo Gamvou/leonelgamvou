@@ -1,0 +1,194 @@
+---
+import { activeKey, navKeys, routeUrl, type Locale, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  slugs?: Partial<Record<Locale, string>> | undefined;
+}
+const { locale, routeKey, slugs } = Astro.props;
+const t = ui[locale];
+const other: Locale = locale === 'fr' ? 'en' : 'fr';
+const current = activeKey(Astro.url.pathname) ?? routeKey;
+---
+
+<header class="site-header" data-open="false">
+  <div class="wrap header-row">
+    <a class="brand" href={routeUrl(locale, 'home')} aria-label={t.homeLabel} aria-current={current === 'home' ? 'page' : undefined}>{site.name}</a>
+    <div class="controls">
+      <a class="control" href={routeUrl(other, routeKey, slugs?.[other])} hreflang={t.languageSwitch.hreflang} lang={t.languageSwitch.hreflang} aria-label={t.languageSwitch.label}>{t.languageSwitch.code}</a>
+      <button class="control js-only" type="button" id="theme-toggle" aria-pressed="false" aria-label={t.themeToggle}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A6 6 0 0 1 12.4 3.1 9 9 0 0 0 12 3Z" fill="currentColor"></path></svg>
+      </button>
+      <button class="control menu-button js-only" type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label={t.menu}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></button>
+    </div>
+    <nav class="main-nav" aria-label={t.mainNav}>
+      <ul class="nav-list" id="nav-list">
+        {
+          navKeys.map((key) => (
+            <li>
+              <a href={routeUrl(locale, key)} aria-current={current === key ? 'page' : undefined}>
+                {t.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style is:global>
+  .site-header {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.5rem;
+  }
+  .brand {
+    margin-right: auto;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .control {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .control.js-only {
+    display: none;
+  }
+  .js .control.js-only {
+    display: inline-flex;
+  }
+  .control:hover {
+    background: var(--surface);
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+  }
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-list a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .nav-list a[aria-current='page'],
+  .brand[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+  @media (max-width: 1023px) {
+    .js .nav-list {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding-bottom: 0.5rem;
+    }
+    .js .site-header[data-open='true'] .nav-list {
+      display: flex;
+    }
+  }
+  @media (min-width: 1024px) {
+    .main-nav {
+      order: 0;
+      width: auto;
+    }
+    .menu-button {
+      display: none !important;
+    }
+    .controls {
+      order: 2;
+    }
+    .brand {
+      margin-right: 0;
+    }
+    .main-nav {
+      margin-left: auto;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const menu = document.querySelector<HTMLButtonElement>('#menu-toggle');
+  const theme = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+  if (header && menu) {
+    const setOpen = (open: boolean) => {
+      header.dataset.open = String(open);
+      menu.setAttribute('aria-expanded', String(open));
+    };
+    menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menu.focus();
+      }
+    });
+  }
+
+  if (theme) {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDark = (): boolean => {
+      const set = document.documentElement.dataset.theme;
+      return set ? set === 'dark' : dark.matches;
+    };
+    const sync = () => theme.setAttribute('aria-pressed', String(isDark()));
+    theme.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* le choix reste valable pour la visite en cours */
+      }
+      sync();
+    });
+    dark.addEventListener('change', sync);
+    sync();
+  }
+</script>

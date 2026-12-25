@@ -1,0 +1,9 @@
+start: "2021-01"
+role: Stage de baccalauréat en génie logiciel
+org: Centres des services sociaux universitaires
+place: Ngaoundéré, Cameroun
+period: "2021"
+duration: 3 mois
+summary: La résidence étudiante de l'Université de Ngaoundéré gérait ses logements à la main, ce qui alourdissait la charge du personnel. J'ai conçu et réalisé une application web de gestion des logements, de la spécification à la validation et aux tests. Elle a réduit le travail administratif et accéléré les opérations quotidiennes.
+stack: [Laravel, Bootstrap, jQuery, MySQL]
+logo: univ-ngaoundere

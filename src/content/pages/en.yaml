@@ -1,0 +1,100 @@
+home:
+  title: "Leonel Gamvou Tak-lai · Verification of AI systems"
+  description: "MSc Computer Science student at UQAC. Research on the verification and validation of AI systems, and production full-stack web development."
+  positioning: "MSc Computer Science at UQAC · Verification and validation of AI systems · Full-stack web development"
+  pitch:
+    - "I study what can actually be guaranteed about a machine learning system before anyone relies on its decisions. My master's research at UQAC covers the verification and validation of these systems, from data collection to deployment. I also build web applications, including a rental platform I co-founded."
+  ctaProjects: See the projects
+  ctaContact: Contact me
+  signature:
+    heading: "Where my work sits in the lifecycle of an AI system"
+    intro: "The ISO/IEC 23053 standard describes the lifecycle of a machine learning system. In the synthesis presented at VERIFAI, we group its stages into three segments."
+    description: "Diagram of three successive segments: before training, training, after training. The VERIFAI 2026 synthesis covers all three segments. The FP16 quantization study sits after training."
+    segments:
+      before:
+        title: Before training
+        detail: "Stages A to C: data acquisition and preparation"
+      training:
+        title: Training
+        detail: "Stage D: modelling"
+      after:
+        title: After training
+        detail: "Stages E to G: verification and validation, deployment, operation"
+    synthesis: "VERIFAI 2026 synthesis"
+    fp16: "FP16 quantization"
+  featuredHeading: Projects in production
+  allProjects: All projects
+  latestHeading: Most recent publication
+  allResearch: All research
+  availabilityHeading: Positions sought
+  availability:
+    - label: End of the master's
+      value: March 2027 (expected)
+    - label: Positions
+      value: "Full-stack web developer, software engineer, software verification, validation and testing"
+projects:
+  title: Projects
+  description: "Three case studies: NorLease, a student housing management platform and a pairwise test generator."
+  intro: "For each project: the problem, the technical decisions and the result. Roles and dates are on the Experience page."
+  stackLabel: Technologies
+  contextHeading: Context
+  constraintsHeading: Constraints
+  decisionsHeading: Technical decisions
+  resultHeading: Result
+  backToList: All projects
+  caseStudy: Case study
+  reasonLabel: Reason
+  readCase: Read the case study
+  kinds:
+    web: Web application
+    testing: Software testing
+experience:
+  title: Experience
+  description: "Career of Leonel Gamvou Tak-lai: co-founder of NorLease, freelance full-stack developer and three internships in Cameroon."
+  intro: "Roles, places and dates, most recent first. The technical case studies are on the Projects page."
+  projectLink: Read the case study
+research:
+  title: Research
+  description: "Research areas and publications of Leonel Gamvou Tak-lai: verification and validation of AI systems, VERIFAI 2026, Engineering Reports."
+  intro: "At UQAC, I work on the verification and validation (V&V) of AI systems. Verification checks that a system meets its requirements, validation checks that it meets the actual need."
+  axesHeading: Research areas
+  axes:
+    - Software engineering
+    - Verification and validation of AI and machine learning systems
+    - Formal verification and specification of system requirements
+    - Software testing methods and quality assurance
+    - Deep learning for computer vision and object detection
+    - Trustworthiness properties and explainability of AI systems
+  publicationsHeading: Publications
+  authorsLabel: Authors
+  copyBibtex: Copy the BibTeX reference
+  copied: Reference copied
+  bibtexSummary: Show the BibTeX reference
+education:
+  title: Education
+  description: "Education of Leonel Gamvou Tak-lai: MSc in Computer Science at UQAC, MSc in Computer Engineering at PAUSTI, bachelor's degree and technical diploma at IUT Ngaoundéré."
+  intro: "Two master's degrees, a bachelor's degree and a technical university diploma, in computer science and software engineering."
+  languagesHeading: Languages
+  languages:
+    - name: French
+      level: fluent
+    - name: English
+      level: fluent
+    - name: Italian
+      level: CELI, level B2
+awards:
+  title: Awards
+  description: "Scholarships and scientific communications of Leonel Gamvou Tak-lai: African Union scholarship, LIF scholarship, VERIFAI 2026."
+  intro: "The funding of my studies and my scientific communications."
+  fundingHeading: Scholarships and funding
+  certificationsHeading: Certificates and certifications
+  talksHeading: Scientific communications
+  seePublication: See the publication
+  organisation: Organisation
+  programme: Programme
+  period: Period
+  amount: Amount
+notFound:
+  title: Page not found
+  message: "This page does not exist or has moved."
+  back: Back to the home page
