@@ -19,6 +19,12 @@ for (const p of allPages) {
       expect(response?.status()).toBe(200);
       await page.waitForLoadState('load');
 
+      // force le chargement des images différées (loading="lazy") avant de les contrôler
+      await page.evaluate(async () => {
+        const imgs = Array.from(document.images);
+        imgs.forEach((i) => (i.loading = 'eager'));
+        await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = () => r(null); }))));
+      });
       const brokenImages = await page.$$eval('img', (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')));
       expect(brokenImages, 'images cassées').toEqual([]);
 

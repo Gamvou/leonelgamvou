@@ -7,6 +7,10 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 import { assetUrl, locales, routeUrl, type Locale, type RouteKey } from '../i18n/routes';
 import { ui } from '../i18n/ui';
+import sans400 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url';
+import sans600 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2?url';
+import sans700 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2?url';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
 
 interface Props {
   locale: Locale;
@@ -56,6 +60,7 @@ const analytics = site.analytics;
     <meta property="og:image:alt" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
+    {[sans400, sans600, sans700, serif400].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script is:inline>
       (function () {
         var root = document.documentElement;

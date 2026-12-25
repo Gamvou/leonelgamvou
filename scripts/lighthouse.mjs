@@ -9,6 +9,7 @@ const origin = 'http://127.0.0.1:4322';
 const base = '/leonelgamvou';
 const pages = ['/', '/en/', '/projets/norlease/', '/en/projects/student-housing-platform/', '/recherche/', '/en/research/', '/experience/', '/formation/', '/distinctions/'];
 const threshold = 0.95;
+const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
 
 const server = await preview({ root: '.', server: { host: '127.0.0.1', port: 4322 }, logLevel: 'silent' });
 try {
@@ -17,7 +18,7 @@ try {
   let failed = false;
   const rows = [];
   for (const path of pages) {
-    const result = await lighthouse(`${origin}${base}${path}`, { port: chrome.port, output: 'json', logLevel: 'error' });
+    const result = await lighthouse(`${origin}${base}${path}`, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: categories });
     const lhr = result?.lhr;
     if (!lhr) throw new Error(`Pas de résultat pour ${path}`);
     const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, v.score ?? 0]));
