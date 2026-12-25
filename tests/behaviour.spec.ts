@@ -294,3 +294,21 @@ test("page Expérience : le logo de l'expérience de pigiste est affiché", asyn
   await expect(entry.locator('img')).toHaveCount(1);
   expect(new URL(await entry.locator('img').evaluate((i) => (i as HTMLImageElement).currentSrc || i.getAttribute('src') || ''), 'http://x').pathname).toMatch(/logements-etudiants/);
 });
+
+test.describe('liens sans soulignement hors de l\'en-tête', () => {
+  for (const path of [`${BASE}/`, `${BASE}/recherche/`, `${BASE}/en/research/`, `${BASE}/projets/norlease/`]) {
+    test(`${path} : aucun lien ni élément cliquable souligné dans le contenu et le pied de page`, async ({ page }) => {
+      await page.goto(path);
+      const bad = await page.evaluate(() => {
+        const els = Array.from(document.querySelectorAll('main a, footer a, main summary, main button'));
+        return els
+          .filter((e) => getComputedStyle(e).textDecorationLine.includes('underline'))
+          .map((e) => e.textContent?.trim().slice(0, 40));
+      });
+      expect(bad).toEqual([]);
+      // les liens restent reconnaissables : couleur d'accent et graisse d'au moins 600
+      const weights = await page.locator('main a:not(.btn), footer a').evaluateAll((els) => els.map((e) => Number(getComputedStyle(e).fontWeight)));
+      for (const w of weights) expect(w).toBeGreaterThanOrEqual(600);
+    });
+  }
+});
