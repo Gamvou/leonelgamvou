@@ -88,19 +88,47 @@ test('lisible et navigable sans JavaScript', async ({ browser }) => {
   await expect(p.locator('#menu-toggle')).toBeHidden();
   await expect(p.locator('#theme-toggle')).toBeHidden();
   await p.goto(`${ORIGIN}${BASE}/recherche/`);
-  await p.locator('details summary').first().click();
-  await expect(p.locator('pre code').first()).toContainText('@article');
+  await expect(p.locator('article#fp16-mobilenetv3 a[href^="https://doi.org/"]')).toBeVisible();
   await context.close();
 });
 
-test('copie de la référence BibTeX', async ({ page, context, browserName }) => {
-  test.skip(browserName !== 'chromium', 'permissions du presse-papiers propres à Chromium');
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto(`${BASE}/recherche/`);
-  await page.locator('details summary').first().click();
-  await page.getByRole('button', { name: 'Copier la référence BibTeX' }).first().click();
-  await expect(page.locator('[data-copy-status]').first()).toHaveText('Référence copiée');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('doi       = {10.1002/eng2.71186}');
+test('liens attendus de chaque publication', async ({ page }) => {
+  const expected = [
+    {
+      path: `${BASE}/recherche/`,
+      slides: 'Diapositives (PDF)',
+      workshop: "Page de l'atelier",
+    },
+    {
+      path: `${BASE}/en/research/`,
+      slides: 'Slides (PDF)',
+      workshop: 'Workshop page',
+    },
+  ];
+  for (const e of expected) {
+    await page.goto(e.path);
+    const fp16 = page.locator('article#fp16-mobilenetv3');
+    const verifai = page.locator('article#verifai-2026');
+    // FP16 : uniquement le DOI
+    const fp16Links = await fp16.locator('ul a').evaluateAll((as) => as.map((a) => ({ text: a.textContent?.trim(), href: a.getAttribute('href') })));
+    expect(fp16Links, e.path).toEqual([{ text: 'DOI 10.1002/eng2.71186', href: 'https://doi.org/10.1002/eng2.71186' }]);
+    // VERIFAI : la page de l'atelier et les diapositives, sans DOI
+    const verifaiLinks = await verifai.locator('ul a').evaluateAll((as) => as.map((a) => ({ text: a.textContent?.trim(), href: a.getAttribute('href') })));
+    expect(verifaiLinks, e.path).toEqual([
+      { text: e.workshop, href: 'https://www.laser-foundation.org/verifai-2026-provisional-program/#paper-27' },
+      { text: e.slides, href: `${BASE}/Gamvou_Presentation_Workshop_VERIFAI.pdf` },
+    ]);
+    // plus de référence BibTeX ni de bouton de copie, sur aucune publication
+    await expect(page.locator('details, pre, button[data-copy-target], [data-copy-status]')).toHaveCount(0);
+    await expect(page.locator('article#fp16-mobilenetv3 a', { hasText: /full paper|article complet/i })).toHaveCount(0);
+  }
+  // accueil : la publication la plus récente (FP16) n'a que le lien DOI
+  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
+    await page.goto(path);
+    const links = await page.locator('#latest-h ~ div article ul a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links, path).toEqual(['https://doi.org/10.1002/eng2.71186']);
+    await expect(page.locator('details, pre, button[data-copy-target]')).toHaveCount(0);
+  }
 });
 
 test('le schéma du cycle de vie est un jeu de liens accessibles au clavier', async ({ page, isMobile }) => {

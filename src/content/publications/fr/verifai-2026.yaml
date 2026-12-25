@@ -11,13 +11,3 @@ slides: Gamvou_Presentation_Workshop_VERIFAI.pdf
 links:
   - label: Page de l'atelier
     href: https://www.laser-foundation.org/verifai-2026-provisional-program/#paper-27
-bibtex: |-
-  @inproceedings{gamvoutaklai2026trustworthy,
-    author    = {Gamvou Tak-lai, Leonel and Roy, Jonathan and Hall{\'e}, Sylvain and Jaafar, Fehmi},
-    title     = {Trustworthy Machine Learning Across the Lifecycle: A Synthesis of Current Methods},
-    booktitle = {VERIFAI 2026: The interplay between AI and Formal Verification},
-    series    = {Lecture Notes in Computer Science},
-    publisher = {Springer},
-    year      = {2026},
-    note      = {To appear}
-  }

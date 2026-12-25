@@ -8,17 +8,13 @@ import { site } from '../data/site';
 interface Props {
   publication: CollectionEntry<'publications'>;
   locale: Locale;
-  copyLabel: string;
-  copiedLabel: string;
-  bibtexSummary: string;
   authorsLabel: string;
   level?: 2 | 3;
 }
-const { publication, locale, copyLabel, copiedLabel, bibtexSummary, authorsLabel, level = 3 } = Astro.props;
+const { publication, locale, authorsLabel, level = 3 } = Astro.props;
 const p = publication.data;
 const Heading = `h${level}` as 'h2' | 'h3';
 const t = (s: string) => typo(s, locale);
-const bibId = `bibtex-${p.anchor}`;
 ---
 
 <article id={p.anchor} class="py-8 rule-top first:border-t-0 first:pt-0">
@@ -32,40 +28,4 @@ const bibId = `bibtex-${p.anchor}`;
     {p.links.map((l) => <li><a class="inline-flex min-h-11 items-center" href={l.href}>{l.label}</a></li>)}
     {p.slides && <li><a class="inline-flex min-h-11 items-center" href={assetUrl(p.slides)}>{ui[locale].slides}</a></li>}
   </ul>
-  <details class="mt-2">
-    <summary class="inline-flex min-h-11 cursor-pointer items-center text-accent">{bibtexSummary}</summary>
-    <pre class="bibtex mt-2 overflow-x-auto p-4 text-sm" tabindex="0"><code id={bibId}>{p.bibtex}</code></pre>
-    <p class="mt-2">
-      <button type="button" class="btn btn-outline js-only" data-copy-target={bibId} data-copied={copiedLabel}>{copyLabel}</button>
-      <span class="ml-3 muted" role="status" aria-live="polite" data-copy-status></span>
-    </p>
-  </details>
 </article>
-
-<style>
-  .bibtex {
-    background: var(--surface);
-    border-radius: 0.25rem;
-    font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
-  }
-</style>
-
-<script>
-  document.addEventListener('click', async (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-target]');
-    if (!button) return;
-    const target = document.getElementById(button.dataset.copyTarget ?? '');
-    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
-    if (!target || !status) return;
-    try {
-      await navigator.clipboard.writeText(target.textContent ?? '');
-      status.textContent = button.dataset.copied ?? '';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(target);
-      const selection = window.getSelection();
-      selection?.removeAllRanges();
-      selection?.addRange(range);
-    }
-  });
-</script>
