@@ -350,3 +350,30 @@ test.describe('liens sans soulignement hors de l\'en-tête', () => {
     });
   }
 });
+
+test.describe('modale du PDF ISO/IEC 23053', () => {
+  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
+    test(`${path} : ouverture, fermetures, focus et défilement`, async ({ page, request }) => {
+      await page.goto(path);
+      const link = page.locator('a[data-pdf-open]');
+      const dialog = page.locator('dialog.pdf-dialog');
+      await expect(link).toHaveAttribute('href', `${BASE}/documents/ISO_model.pdf`);
+      expect((await request.get(`${BASE}/documents/ISO_model.pdf`)).headers()['content-type']).toContain('pdf');
+      const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflow);
+      for (const close of [
+        () => dialog.locator('[data-pdf-close]').click(),
+        () => page.keyboard.press('Escape'),
+        () => page.mouse.click(2, 2),
+      ]) {
+        await link.click();
+        await expect(dialog).toBeVisible();
+        await expect(dialog).toContainText(path.endsWith('/en/') ? 'Adapted from ISO/IEC 23053' : "Adapté de l'ISO/IEC 23053");
+        expect(await overflow()).toBe('hidden');
+        await close();
+        await expect(dialog).toBeHidden();
+        await expect(link).toBeFocused();
+        expect(await overflow()).not.toBe('hidden');
+      }
+    });
+  }
+});

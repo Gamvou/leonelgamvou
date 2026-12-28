@@ -1,0 +1,95 @@
+---
+import { assetUrl } from '../i18n/routes';
+
+interface Props {
+  text: string;
+  /** Portion de `text` qui devient le lien. */
+  term: string;
+  file: string;
+  title: string;
+  closeLabel: string;
+  openLabel: string;
+  /** Mention de la source, affichée sous le schéma. */
+  credit: string;
+}
+const { text, term, file, title, closeLabel, openLabel, credit } = Astro.props;
+const href = assetUrl(file);
+const [before, after] = text.split(term);
+if (after === undefined) throw new Error(`« ${term} » introuvable dans le texte`);
+---
+
+<p class="measure mt-2">{before}<a class="pdf-link" href={href} data-pdf-open aria-haspopup="dialog">{term}</a>{after}</p>
+
+<dialog class="pdf-dialog" aria-labelledby="pdf-title">
+  <div class="pdf-box">
+    <div class="flex items-center justify-between gap-4">
+      <h2 id="pdf-title" class="entry-title">{title}</h2>
+      <button type="button" class="btn btn-outline" data-pdf-close>{closeLabel}</button>
+    </div>
+    <iframe title={title} data-src={`${href}#toolbar=0&view=Fit`} hidden></iframe>
+    <p class="meta">{credit}</p>
+    <p><a class="inline-flex min-h-11 items-center" href={href} target="_blank" rel="noopener">{openLabel}</a></p>
+  </div>
+</dialog>
+
+<style>
+  /* Le remplissage vertical agrandit la zone tactile sans changer l'interligne. */
+  .pdf-link {
+    padding-block: 0.875rem;
+  }
+  .pdf-dialog {
+    width: min(96vw, 75rem);
+    max-width: none;
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.25rem;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .pdf-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .pdf-box {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  /* Schéma d'une page, large et peu haut (environ 4 pour 1). */
+  iframe {
+    width: 100%;
+    aspect-ratio: 1568 / 400;
+    min-height: 12rem;
+    border: 0;
+    background: #fff;
+  }
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-pdf-open]');
+  const dialog = document.querySelector<HTMLDialogElement>('.pdf-dialog');
+  const frame = dialog?.querySelector('iframe');
+
+  if (link && dialog && frame && typeof dialog.showModal === 'function') {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      // Sur mobile ou sans lecteur PDF intégré, seul le lien d'ouverture est proposé.
+      if (navigator.pdfViewerEnabled && window.matchMedia('(min-width: 768px)').matches) {
+        if (!frame.src) frame.src = frame.dataset.src ?? '';
+        frame.hidden = false;
+      } else frame.hidden = true;
+      dialog.showModal();
+    });
+    // Le contenu couvre toute la boîte : un clic reçu par <dialog> lui-même vient de l'extérieur.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.querySelector('[data-pdf-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => link.focus());
+  }
+</script>

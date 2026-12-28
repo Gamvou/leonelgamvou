@@ -16,6 +16,7 @@ export interface Ui {
   slides: string;
   publicationTypes: { journal: string; workshop: string };
   photoAlt: string;
+  pdf: { title: string; close: string; open: string; credit: string };
 }
 
 export const ui: Record<Locale, Ui> = {
@@ -35,6 +36,7 @@ export const ui: Record<Locale, Ui> = {
     slides: 'Diapositives (PDF)',
     publicationTypes: { journal: 'Article de revue', workshop: "Communication d'atelier" },
     photoAlt: 'Portrait de Leonel Gamvou Tak-lai',
+    pdf: { title: "Cycle de vie d'un système d'apprentissage automatique", close: 'Fermer', open: 'Ouvrir le PDF', credit: "Adapté de l'ISO/IEC 23053" },
   },
   en: {
     htmlLang: 'en-CA',
@@ -52,5 +54,6 @@ export const ui: Record<Locale, Ui> = {
     slides: 'Slides (PDF)',
     publicationTypes: { journal: 'Journal article', workshop: 'Workshop paper' },
     photoAlt: 'Portrait of Leonel Gamvou Tak-lai',
+    pdf: { title: 'Lifecycle of a machine learning system', close: 'Close', open: 'Open the PDF', credit: 'Adapted from ISO/IEC 23053' },
   },
 };

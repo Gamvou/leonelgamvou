@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import portrait from '../assets/leonel-portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Portrait from '../components/Portrait.astro';
+import PdfModalLink from '../components/PdfModalLink.astro';
 import LifecycleDiagram from '../components/LifecycleDiagram.astro';
 import ProjectSummary from '../components/ProjectSummary.astro';
 import PublicationEntry from '../components/PublicationEntry.astro';
@@ -72,7 +73,15 @@ const verifai = publications.find((p) => p.data.anchor === 'verifai-2026');
 
   <section class="wrap rule-top py-8" aria-labelledby="signature-h">
     <h2 id="signature-h" class="max-w-[40ch]">{t(h.signature.heading)}</h2>
-    <p class="measure mt-2">{t(h.signature.intro)}</p>
+    <PdfModalLink
+      text={t(h.signature.intro)}
+      term="ISO/IEC 23053"
+      file="documents/ISO_model.pdf"
+      title={ui[locale].pdf.title}
+      closeLabel={ui[locale].pdf.close}
+      openLabel={ui[locale].pdf.open}
+      credit={ui[locale].pdf.credit}
+    />
     <div class="mt-6">
       <LifecycleDiagram
         locale={locale}
