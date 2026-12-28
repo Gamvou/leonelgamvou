@@ -21,9 +21,16 @@ home:
         title: After training
         detail: "Stages E to G: verification and validation, deployment, operation"
     synthesis: "VERIFAI 2026 synthesis"
+  researchHeading: Research
+  engineering:
+    heading: Software engineering
+    items:
+      - Full-stack development
+      - Web application development
+      - Software architecture
   featuredHeading: Projects in production
   allProjects: All projects
-  latestHeading: Most recent publication
+  latestHeading: Publications
   allResearch: All research
   availabilityHeading: Positions sought
   availability:
@@ -40,6 +47,8 @@ projects:
   constraintsHeading: Constraints
   decisionsHeading: Technical decisions
   resultHeading: Result
+  problemLabel: Problem
+  contributionLabel: My contribution
   backToList: All projects
   caseStudy: Case study
   reasonLabel: Reason
@@ -56,14 +65,22 @@ research:
   title: Research
   description: "Research areas and publications of Leonel Gamvou Tak-lai: verification and validation of AI systems, VERIFAI 2026, Engineering Reports."
   intro: "At UQAC, I work on the verification and validation (V&V) of AI systems. Verification checks that a system meets its requirements, validation checks that it meets the actual need."
-  axesHeading: Research areas
+  axesHeading: Research interests
+  interests:
+    - title: Trustworthy artificial intelligence
+      detail: Trustworthiness properties and explainability of AI systems
+    - title: Verification and validation of AI/ML systems
+      detail: The subject of my master's research at UQAC
+    - title: Formal methods
+      detail: Formal verification and specification of system requirements
+    - title: Machine learning lifecycle
+      detail: From data collection to deployment, as described by ISO/IEC 23053
+    - title: LLM-based classification of scientific papers
+  relatedHeading: Related areas
   axes:
     - Software engineering
-    - Verification and validation of AI and machine learning systems
-    - Formal verification and specification of system requirements
     - Software testing methods and quality assurance
     - Deep learning for computer vision and object detection
-    - Trustworthiness properties and explainability of AI systems
   publicationsHeading: Publications
   authorsLabel: Authors
 education:

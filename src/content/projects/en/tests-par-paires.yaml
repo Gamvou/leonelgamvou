@@ -4,6 +4,8 @@ kind: testing
 featured: false
 title: Pairwise combinatorial test generator
 summary: A greedy algorithm in Java that brings 24 combinations down to 12 test cases while covering 100% of the pairs.
+problem: "Cover every pair of parameter values without running every combination."
+contribution: "I programmed the greedy pairwise (t = 2) test generation algorithm in Java."
 description: "A pairwise test generator in Java: a greedy algorithm reduces a space of 24 combinations to 12 test cases with full pair coverage."
 stack: [Java, greedy algorithm, shell scripts]
 context: >-

@@ -4,6 +4,8 @@ kind: testing
 featured: false
 title: Générateur de tests combinatoires par paires
 summary: Algorithme glouton en Java qui ramène 24 combinaisons à 12 cas de test tout en couvrant 100 % des paires.
+problem: "Couvrir chaque paire de valeurs de paramètres sans exécuter toutes les combinaisons."
+contribution: "J'ai programmé en Java l'algorithme glouton de génération de tests par paires (t = 2)."
 description: "Générateur de tests par paires en Java : un algorithme glouton réduit un espace de 24 combinaisons à 12 cas de test, avec une couverture complète des paires."
 stack: [Java, algorithme glouton, scripts shell]
 context: >-
