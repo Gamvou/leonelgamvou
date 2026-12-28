@@ -24,13 +24,13 @@ const projects = await inLocale('projects', locale);
         const e = entry.data;
         const slug = e.projectSlug ? projectSlugByKey(projects, e.projectSlug) : undefined;
         return (
-          <li class="rule-top flex gap-4 py-8 first:border-t-0 first:pt-0 md:gap-6">
+          <li class="rule-top flex gap-4 py-6 first:border-t-0 first:pt-0 md:gap-6">
             {e.logo ? <Logo name={e.logo} /> : <span class="w-14 flex-none" aria-hidden="true" />}
             <article class="min-w-0">
-              <h2 class="max-w-[34ch] text-[1.3rem]">{t(e.role)}</h2>
-              <p class="mt-1 muted">{t([e.org, e.place].join(' · '))}</p>
-              <p class="mt-1 muted">{t([e.period, e.duration].filter(Boolean).join(' · '))}</p>
-              <p class="prose-serif mt-3">{t(e.summary)}</p>
+              <h2 class="entry-title">{t(e.role)}</h2>
+              <p class="mt-1">{t([e.org, e.place].join(' · '))}</p>
+              <p class="meta mt-1">{t([e.period, e.duration].filter(Boolean).join(' · '))}</p>
+              <p class="measure mt-2">{t(e.summary)}</p>
               {e.stack && <ul class="tag-list mt-3 list-none p-0">{e.stack.map((tech) => <li>{tech}</li>)}</ul>}
               {slug && <p class="mt-2"><a class="inline-flex min-h-11 items-center" href={routeUrl(locale, 'projects', slug)}>{c.projectLink}</a></p>}
             </article>

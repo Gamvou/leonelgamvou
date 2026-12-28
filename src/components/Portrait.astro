@@ -18,7 +18,7 @@ const { locale, class: className } = Astro.props;
     width={320}
     height={400}
     widths={[160, 240, 320, 480]}
-    sizes="(min-width: 768px) 17rem, 9rem"
+    sizes="(min-width: 768px) 13rem, 7.5rem"
     format="webp"
     quality={80}
     loading="eager"
@@ -29,7 +29,7 @@ const { locale, class: className } = Astro.props;
 
 <style>
   .portrait {
-    width: 9rem;
+    width: 7.5rem;
     border: 1px solid var(--color-rule);
     border-radius: 0.25rem;
     overflow: hidden;
@@ -42,7 +42,7 @@ const { locale, class: className } = Astro.props;
   }
   @media (min-width: 768px) {
     .portrait {
-      width: 17rem;
+      width: 13rem;
     }
   }
 </style>

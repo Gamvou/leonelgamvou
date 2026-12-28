@@ -4,6 +4,8 @@ kind: web
 featured: true
 title: Student housing management platform
 summary: "A web application for a private landlord in Chicoutimi: payments, leases, documents and a map of available rooms."
+problem: "A private landlord renting to students needed to manage tenants, leases and payments in one place."
+contribution: "Freelance full-stack developer: I did the requirements analysis, wrote the code and delivered the final version to production."
 description: Case study of a student housing management platform in Chicoutimi, put into production in 2026. Next.js, Prisma, Supabase, PostgreSQL.
 role: Full-stack developer, freelance contract
 period: January to October 2026

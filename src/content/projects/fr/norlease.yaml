@@ -4,6 +4,8 @@ kind: web
 featured: true
 title: NorLease
 summary: Plateforme de location où chaque annonce est vérifiée avant sa mise en ligne, cofondée pour couvrir le Québec et l'Ontario.
+problem: "Au Saguenay et dans le nord de l'Ontario, les annonces de location sont dispersées et rien ne permet de repérer facilement les fraudes."
+contribution: "Cofondateur et premier ingénieur logiciel : j'ai construit le produit à partir de zéro et je couvre le Saguenay et le nord du Québec."
 description: Étude de cas NorLease, plateforme de location au Québec et en Ontario où chaque annonce est vérifiée avant publication. Next.js, TypeScript, Drizzle ORM.
 role: Cofondateur et ingénieur logiciel
 period: Depuis septembre 2026

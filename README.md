@@ -6,7 +6,7 @@ Publié sur GitHub Pages : <https://gamvou.github.io/leonelgamvou/>
 
 ## Technologies
 
-Astro 7 (sortie statique), TypeScript strict (TypeScript 6, car `@astrojs/check` n'accepte pas encore la version 7), Tailwind CSS 4, polices Fontsource hébergées localement (Schibsted Grotesk, Source Serif 4), images optimisées avec `astro:assets`. Aucun framework JavaScript : le site se lit et se navigue sans JavaScript.
+Astro 7 (sortie statique), TypeScript strict (TypeScript 6, car `@astrojs/check` n'accepte pas encore la version 7), Tailwind CSS 4, polices Fontsource hébergées localement (Manrope, Inter, Geist Mono), images optimisées avec `astro:assets`. Aucun framework JavaScript : le site se lit et se navigue sans JavaScript.
 
 ## Commandes
 
@@ -47,7 +47,7 @@ Les deux versions d'une entrée doivent exister : la compilation échoue si un f
 Dans chaque cas, créer le même nom de fichier dans `fr/` et `en/`. Le schéma refuse les champs inconnus et signale les champs manquants.
 
 - **Bourse ou financement** : `src/content/awards/<langue>/<nom>.yaml` avec `kind: funding`, `order`, `name`, `org`, `program`, `period`, `amount`, `description`. Pour afficher le logo de l'organisme (bourses et formations) : `logo` (clé déclarée dans `src/components/OrgLogo.astro`) et `logoAlt` (texte alternatif dans la langue de la page) ; déposer le fichier officiel dans `src/assets/logos/orgs/` et noter sa source dans `SOURCES.md` du même dossier. Ne jamais redessiner ni recolorer un logo. Pour une communication scientifique, `kind: talk` (champ `publication` : ancre de la publication liée). Pour une attestation, `kind: certification` avec titre, organisme, date et lien de vérification : la section « Attestations et certifications » n'apparaît que si une entrée existe.
-- **Projet** : `src/content/projects/<langue>/<nom>.yaml`. `urlSlug` est le segment d'adresse (il peut différer entre les langues), `featured: true` l'affiche sur l'accueil. `decisions[].reason` et `constraints` sont facultatifs et ne s'affichent que s'ils sont remplis. Ne rien inventer : un champ sans fait vérifié se laisse vide.
+- **Projet** : `src/content/projects/<langue>/<nom>.yaml`. `urlSlug` est le segment d'adresse (il peut différer entre les langues), `featured: true` l'affiche sur l'accueil. `problem` et `contribution` sont obligatoires et s’affichent sur la carte du projet. `decisions[].reason` et `constraints` sont facultatifs et ne s'affichent que s'ils sont remplis. Ne rien inventer : un champ sans fait vérifié se laisse vide.
 - **Publication** : `src/content/publications/<langue>/<nom>.yaml` avec `anchor`, `date` (AAAA-MM). N'ajouter `doi` et `journal` (volume, numéro) que s'ils sont vérifiés. Les données structurées `ScholarlyArticle` en découlent.
 - **Expérience** : `src/content/experience/<langue>/<nom>.yaml`. `projectSlug` est le nom de fichier d'un projet (sans langue) : il crée le lien vers l'étude de cas. Les logos disponibles sont listés dans `src/components/Logo.astro`.
 - **Formation** : `src/content/education/<langue>/<nom>.yaml`.

@@ -15,6 +15,8 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       title: z.string(),
       summary: z.string(),
+      problem: z.string(),
+      contribution: z.string(),
       description: z.string(),
       role: z.string().optional(),
       period: z.string().optional(),
@@ -130,6 +132,8 @@ const pages = defineCollection({
               synthesis: z.string(),
             })
             .strict(),
+          engineering: z.object({ heading: z.string(), items: z.array(z.string()).min(1) }).strict(),
+          researchHeading: z.string(),
           featuredHeading: z.string(),
           allProjects: z.string(),
           latestHeading: z.string(),
@@ -138,11 +142,13 @@ const pages = defineCollection({
           availability: z.array(z.object({ label: z.string(), value: z.string() }).strict()),
         })
         .strict(),
-      projects: pageMeta.extend({ stackLabel: z.string(), contextHeading: z.string(), decisionsHeading: z.string(), resultHeading: z.string(), constraintsHeading: z.string(), backToList: z.string(), caseStudy: z.string(), reasonLabel: z.string(), kinds: z.object({ web: z.string(), testing: z.string() }).strict(), readCase: z.string() }).strict(),
+      projects: pageMeta.extend({ stackLabel: z.string(), contextHeading: z.string(), decisionsHeading: z.string(), resultHeading: z.string(), constraintsHeading: z.string(), problemLabel: z.string(), contributionLabel: z.string(), backToList: z.string(), caseStudy: z.string(), reasonLabel: z.string(), kinds: z.object({ web: z.string(), testing: z.string() }).strict(), readCase: z.string() }).strict(),
       experience: pageMeta.extend({ projectLink: z.string() }).strict(),
       research: pageMeta
         .extend({
           axesHeading: z.string(),
+          interests: z.array(z.object({ title: z.string(), detail: z.string().optional() }).strict()).min(1),
+          relatedHeading: z.string(),
           axes: z.array(z.string()),
           publicationsHeading: z.string(),
           authorsLabel: z.string(),

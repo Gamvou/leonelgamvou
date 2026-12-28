@@ -17,13 +17,14 @@ const Heading = `h${level}` as 'h2' | 'h3';
 const t = (s: string) => typo(s, locale);
 ---
 
-<article id={p.anchor} class="py-8 rule-top first:border-t-0 first:pt-0">
-  <Heading class="font-serif max-w-[40ch] !font-semibold">{p.title}</Heading>
-  <p class="mt-3"><span class="sr-only">{authorsLabel} : </span>{p.authors.map((a, i) => <><span class:list={[a === site.name && 'font-semibold']}>{a}</span>{i < p.authors.length - 1 ? ', ' : ''}</>)}</p>
-  <p class="mt-1 muted">{t(p.venue)}</p>
-  <p class="mt-1 muted">{t(p.status)}</p>
-  <p class="prose-serif mt-4">{t(p.summary)}</p>
-  <ul class="mt-4 flex list-none flex-wrap gap-x-6 p-0">
+<article id={p.anchor} class="py-6 rule-top first:border-t-0 first:pt-0">
+  <p class="meta mb-1.5">{ui[locale].publicationTypes[p.type]} · {p.date.slice(0, 4)}</p>
+  <Heading class="publication-title max-w-[60ch]">{p.title}</Heading>
+  <p class="mt-2"><span class="sr-only">{authorsLabel} : </span>{p.authors.map((a, i) => <><span class:list={[a === site.name && 'font-semibold']}>{a}</span>{i < p.authors.length - 1 ? ', ' : ''}</>)}</p>
+  <p class="mt-1 font-medium">{t(p.venue)}</p>
+  <p class="mt-1 text-[0.8125rem] muted">{t(p.status)}</p>
+  <p class="measure mt-3">{t(p.summary)}</p>
+  <ul class="mt-1 flex list-none flex-wrap gap-x-6 p-0 text-[0.875rem]">
     {p.doi && <li><a class="inline-flex min-h-11 items-center" href={`https://doi.org/${p.doi}`}>DOI {p.doi}</a></li>}
     {p.links.map((l) => <li><a class="inline-flex min-h-11 items-center" href={l.href}>{l.label}</a></li>)}
     {p.slides && <li><a class="inline-flex min-h-11 items-center" href={assetUrl(p.slides)}>{ui[locale].slides}</a></li>}

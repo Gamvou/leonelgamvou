@@ -4,6 +4,8 @@ kind: web
 featured: true
 title: NorLease
 summary: A rental platform where every listing is verified before it goes live, co-founded to cover Quebec and Ontario.
+problem: "In the Saguenay and northern Ontario, rental listings are scattered and nothing makes scams easy to spot."
+contribution: "Co-founder and first software engineer: I built the product from scratch and cover the Saguenay and northern Quebec."
 description: Case study of NorLease, a rental platform for Quebec and Ontario where every listing is verified before publication. Next.js, TypeScript, Drizzle ORM.
 role: Co-founder and software engineer
 period: Since September 2026

@@ -4,6 +4,8 @@ kind: web
 featured: true
 title: Plateforme de gestion de logements étudiants
 summary: "Application web pour un propriétaire privé de Chicoutimi : paiements, baux, documents et carte des chambres disponibles."
+problem: "Un propriétaire privé qui loue à des étudiants avait besoin de gérer au même endroit les locataires, les baux et les paiements."
+contribution: "Développeur full-stack pigiste : j'ai fait l'analyse des besoins, écrit le code et mis la version finale en production."
 description: Étude de cas d'une plateforme de gestion de logements étudiants à Chicoutimi, mise en production en 2026. Next.js, Prisma, Supabase, PostgreSQL.
 role: Développeur full-stack, mandat de pigiste
 period: Janvier à octobre 2026

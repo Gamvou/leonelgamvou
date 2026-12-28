@@ -122,11 +122,15 @@ test('liens attendus de chaque publication', async ({ page }) => {
     await expect(page.locator('details, pre, button[data-copy-target], [data-copy-status]')).toHaveCount(0);
     await expect(page.locator('article#fp16-mobilenetv3 a', { hasText: /full paper|article complet/i })).toHaveCount(0);
   }
-  // accueil : la publication la plus récente (FP16) n'a que le lien DOI
+  // accueil : les deux publications, FP16 (DOI seul) puis VERIFAI (atelier et diapositives)
   for (const path of [`${BASE}/`, `${BASE}/en/`]) {
     await page.goto(path);
     const links = await page.locator('#latest-h ~ div article ul a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(links, path).toEqual(['https://doi.org/10.1002/eng2.71186']);
+    expect(links, path).toEqual([
+      'https://doi.org/10.1002/eng2.71186',
+      'https://www.laser-foundation.org/verifai-2026-provisional-program/#paper-27',
+      `${BASE}/Gamvou_Presentation_Workshop_VERIFAI.pdf`,
+    ]);
     await expect(page.locator('details, pre, button[data-copy-target]')).toHaveCount(0);
   }
 });

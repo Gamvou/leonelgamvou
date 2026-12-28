@@ -14,6 +14,7 @@ export interface Ui {
   emailLabel: string;
   links: { github: string; linkedin: string; scholar: string };
   slides: string;
+  publicationTypes: { journal: string; workshop: string };
   photoAlt: string;
 }
 
@@ -32,6 +33,7 @@ export const ui: Record<Locale, Ui> = {
     emailLabel: 'Courriel',
     links: { github: 'GitHub', linkedin: 'LinkedIn', scholar: 'Google Scholar' },
     slides: 'Diapositives (PDF)',
+    publicationTypes: { journal: 'Article de revue', workshop: "Communication d'atelier" },
     photoAlt: 'Portrait de Leonel Gamvou Tak-lai',
   },
   en: {
@@ -48,6 +50,7 @@ export const ui: Record<Locale, Ui> = {
     emailLabel: 'Email',
     links: { github: 'GitHub', linkedin: 'LinkedIn', scholar: 'Google Scholar' },
     slides: 'Slides (PDF)',
+    publicationTypes: { journal: 'Journal article', workshop: 'Workshop paper' },
     photoAlt: 'Portrait of Leonel Gamvou Tak-lai',
   },
 };
