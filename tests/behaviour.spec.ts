@@ -296,7 +296,11 @@ test.describe("logos des établissements (page Formation)", () => {
 });
 
 test.describe('pied de page : icônes et liens', () => {
-  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
+  for (const [path, email] of [
+    [`${BASE}/`, 'Courriel\u00A0: lioneltaklai@gmail.com'],
+    [`${BASE}/en/`, 'Email: lioneltaklai@gmail.com'],
+  ] as const) {
+    const labels = [email, 'GitHub', 'LinkedIn', 'Google Scholar'];
     test(`${path} : quatre liens exacts, icônes de même taille masquées aux lecteurs d'écran`, async ({ page }) => {
       await page.goto(path);
       const links = page.locator('footer#contact a');
@@ -312,7 +316,9 @@ test.describe('pied de page : icônes et liens', () => {
       await expect(icons).toHaveCount(4);
       for (let n = 0; n < 4; n++) {
         await expect(icons.nth(n)).toHaveAttribute('aria-hidden', 'true');
-        await expect(links.nth(n)).toHaveText(/\S/);
+        await expect(links.nth(n)).toHaveText('');
+        await expect(links.nth(n)).toHaveAttribute('aria-label', labels[n]!);
+        await expect(links.nth(n)).toHaveAttribute('title', labels[n]!);
       }
       const sizes = await icons.evaluateAll((els) => els.map((e) => `${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
       expect(new Set(sizes).size).toBe(1);
@@ -341,6 +347,33 @@ test.describe('liens sans soulignement hors de l\'en-tête', () => {
       // les liens restent reconnaissables : couleur d'accent et graisse d'au moins 600
       const weights = await page.locator('main a:not(.btn), footer a').evaluateAll((els) => els.map((e) => Number(getComputedStyle(e).fontWeight)));
       for (const w of weights) expect(w).toBeGreaterThanOrEqual(600);
+    });
+  }
+});
+
+test.describe('modale du PDF ISO/IEC 23053', () => {
+  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
+    test(`${path} : ouverture, fermetures, focus et défilement`, async ({ page, request }) => {
+      await page.goto(path);
+      const link = page.locator('a[data-pdf-open]');
+      const dialog = page.locator('dialog.pdf-dialog');
+      await expect(link).toHaveAttribute('href', `${BASE}/documents/ISO_model.pdf`);
+      expect((await request.get(`${BASE}/documents/ISO_model.pdf`)).headers()['content-type']).toContain('pdf');
+      const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflow);
+      for (const close of [
+        () => dialog.locator('[data-pdf-close]').click(),
+        () => page.keyboard.press('Escape'),
+        () => page.mouse.click(2, 2),
+      ]) {
+        await link.click();
+        await expect(dialog).toBeVisible();
+        await expect(dialog).toContainText(path.endsWith('/en/') ? 'Adapted from ISO/IEC 23053' : "Adapté de l'ISO/IEC 23053");
+        expect(await overflow()).toBe('hidden');
+        await close();
+        await expect(dialog).toBeHidden();
+        await expect(link).toBeFocused();
+        expect(await overflow()).not.toBe('hidden');
+      }
     });
   }
 });

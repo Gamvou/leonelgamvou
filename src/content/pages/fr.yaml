@@ -1,25 +1,24 @@
 home:
   title: "Leonel Gamvou Tak-lai · Vérification de systèmes d'IA"
   description: "Étudiant à la maîtrise en informatique à l'UQAC. Recherche sur la vérification et la validation des systèmes d'IA, développement web full-stack en production."
-  positioning: "Maîtrise en informatique à l'UQAC · V&V de systèmes d'IA · Développement web full-stack"
   pitch:
-    - "Je cherche à établir ce que l'on peut réellement garantir d'un système d'apprentissage automatique avant de lui confier une décision. À l'UQAC, ma maîtrise porte sur la vérification et la validation de ces systèmes, de la collecte des données jusqu'au déploiement. Je conçois aussi des applications web, dont une plateforme de location que j'ai cofondée."
+    - "Je cherche à établir ce que l'on peut réellement garantir d'un système d'IA avant que quiconque se fie à ses décisions. À l'UQAC, ma maîtrise porte sur la vérification et la validation de ces systèmes. Je développe aussi des applications web modernes, adaptées à tous les écrans, dont une plateforme de location que j'ai cofondée."
   ctaProjects: Voir les projets
   ctaContact: Me contacter
   signature:
     heading: "Où se situent mes travaux dans le cycle de vie d'un système d'IA"
     intro: "La norme ISO/IEC 23053 décrit le cycle de vie d'un système d'apprentissage automatique. Dans la synthèse présentée à VERIFAI, nous regroupons ses étapes en trois segments."
-    description: "Schéma en trois segments successifs : avant l'entraînement, entraînement, après l'entraînement. La synthèse VERIFAI 2026 couvre les trois segments."
+    description: "Schéma en trois segments successifs. Avant l'entraînement : acquisition et préparation des données. Entraînement : modélisation. Après l'entraînement : vérification et validation, déploiement, exploitation. La synthèse VERIFAI 2026 couvre les trois segments."
     segments:
       before:
         title: "Avant l'entraînement"
-        detail: "Étapes A à C : acquisition et préparation des données"
+        detail: "acquisition et préparation des données"
       training:
         title: Entraînement
-        detail: "Étape D : modélisation"
+        detail: "modélisation"
       after:
         title: "Après l'entraînement"
-        detail: "Étapes E à G : vérification et validation, déploiement, exploitation"
+        detail: "vérification et validation, déploiement, exploitation"
     synthesis: "Synthèse VERIFAI 2026"
   researchHeading: Recherche
   engineering:

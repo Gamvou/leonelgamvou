@@ -115,7 +115,6 @@ const pages = defineCollection({
         .object({
           title: z.string(),
           description: z.string(),
-          positioning: z.string(),
           pitch: z.array(z.string()).min(1),
           ctaProjects: z.string(),
           ctaContact: z.string(),

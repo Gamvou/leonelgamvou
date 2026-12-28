@@ -1,25 +1,24 @@
 home:
   title: "Leonel Gamvou Tak-lai · Verification of AI systems"
   description: "MSc Computer Science student at UQAC. Research on the verification and validation of AI systems, and production full-stack web development."
-  positioning: "MSc Computer Science at UQAC · V&V of AI systems · Full-stack web development"
   pitch:
-    - "I study what can actually be guaranteed about a machine learning system before anyone relies on its decisions. My master's research at UQAC covers the verification and validation of these systems, from data collection to deployment. I also build web applications, including a rental platform I co-founded."
+    - "I study what can actually be guaranteed about an AI system before anyone relies on its decisions. My master's research at UQAC covers the verification and validation of these systems. I also build modern and responsive web applications, including a rental platform I co-founded."
   ctaProjects: See the projects
   ctaContact: Contact me
   signature:
     heading: "Where my work sits in the lifecycle of an AI system"
     intro: "The ISO/IEC 23053 standard describes the lifecycle of a machine learning system. In the synthesis presented at VERIFAI, we group its stages into three segments."
-    description: "Diagram of three successive segments: before training, training, after training. The VERIFAI 2026 synthesis covers all three segments."
+    description: "Diagram of three successive segments. Before training: data acquisition and preparation. Training: modelling. Post training: verification and validation, deployment, operation. The VERIFAI 2026 synthesis covers all three segments."
     segments:
       before:
         title: Before training
-        detail: "Stages A to C: data acquisition and preparation"
+        detail: "data acquisition and preparation"
       training:
         title: Training
-        detail: "Stage D: modelling"
+        detail: "modelling"
       after:
-        title: After training
-        detail: "Stages E to G: verification and validation, deployment, operation"
+        title: Post training
+        detail: "verification and validation, deployment, operation"
     synthesis: "VERIFAI 2026 synthesis"
   researchHeading: Research
   engineering:

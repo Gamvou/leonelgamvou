@@ -10,19 +10,31 @@ interface Props {
 const { locale } = Astro.props;
 const t = ui[locale];
 const year = new Date().getFullYear();
+// Liens affichés en icônes seules : le libellé sert d'aria-label et d'infobulle.
+const contacts = [
+  { icon: 'mail', href: `mailto:${site.email}`, label: `${t.emailLabel}${locale === 'fr' ? '\u00A0' : ''}: ${site.email}` },
+  { icon: 'github', href: site.links.github, label: t.links.github },
+  { icon: 'linkedin', href: site.links.linkedin, label: t.links.linkedin },
+  { icon: 'scholar', href: site.links.scholar, label: t.links.scholar },
+] as const;
 ---
 
 <footer id="contact" class="rule-top mt-12">
-  <div class="wrap py-8 grid gap-6 md:grid-cols-[1fr_auto] md:gap-16">
+  <div class="wrap py-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-center md:gap-16">
     <div>
       <h2>{t.contact}</h2>
       <p class="mt-2 max-w-[48ch] muted">{t.contactIntro}</p>
-      <p class="mt-3"><a class="inline-flex min-h-11 items-center gap-2" href={`mailto:${site.email}`}><FooterIcon name="mail" />{site.email}</a></p>
     </div>
-    <ul class="list-none p-0 m-0 flex flex-wrap gap-x-6 md:flex-col md:gap-x-0">
-      <li><a class="inline-flex min-h-11 items-center gap-2" href={site.links.github}><FooterIcon name="github" />{t.links.github}</a></li>
-      <li><a class="inline-flex min-h-11 items-center gap-2" href={site.links.linkedin}><FooterIcon name="linkedin" />{t.links.linkedin}</a></li>
-      <li><a class="inline-flex min-h-11 items-center gap-2" href={site.links.scholar}><FooterIcon name="scholar" />{t.links.scholar}</a></li>
+    <ul class="list-none p-0 m-0 flex flex-wrap gap-2">
+      {
+        contacts.map((c) => (
+          <li>
+            <a class="inline-flex size-11 items-center justify-center" href={c.href} aria-label={c.label} title={c.label}>
+              <FooterIcon name={c.icon} />
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
   <p class="wrap pb-6 meta">© {year} {site.name} · {site.location}</p>
