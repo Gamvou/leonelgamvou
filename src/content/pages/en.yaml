@@ -27,10 +27,6 @@ home:
       - Full-stack development
       - Web application development
       - Software architecture
-  featuredHeading: Projects in production
-  allProjects: All projects
-  latestHeading: Publications
-  allResearch: All research
   availabilityHeading: Positions sought
   availability:
     - label: End of the master's
@@ -84,8 +80,8 @@ research:
   authorsLabel: Authors
 education:
   title: Education
-  description: "Education of Leonel Gamvou Tak-lai: MSc in Computer Science at UQAC, MSc in Computer Engineering at PAUSTI, bachelor's degree and technical diploma at IUT Ngaoundéré."
-  intro: "Two master's degrees, a bachelor's degree and a technical university diploma, in computer science and software engineering."
+  description: "Education of Leonel Gamvou Tak-lai: MSc in Computer Science at UQAC, MSc in Computer Engineering at PAUSTI, bachelor's degree at IUT Ngaoundéré."
+  intro: "Two master's degrees and a bachelor's degree, in computer science and software engineering."
   languagesHeading: Languages
   languages:
     - name: French

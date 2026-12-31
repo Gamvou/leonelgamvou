@@ -30,11 +30,11 @@ test.describe('changement de langue', () => {
 });
 
 test("lien actif du menu calculé à partir de l'URL", async ({ page }) => {
-  await page.goto(`${BASE}/recherche/`);
+  await page.goto(`${BASE}/fr/recherche/`);
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Recherche');
-  await page.goto(`${BASE}/projets/norlease/`);
+  await page.goto(`${BASE}/fr/projets/norlease/`);
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Projets');
-  await page.goto(`${BASE}/en/education/`);
+  await page.goto(`${BASE}/education/`);
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Education');
 });
 
@@ -95,12 +95,12 @@ test('lisible et navigable sans JavaScript', async ({ browser }) => {
 test('liens attendus de chaque publication', async ({ page }) => {
   const expected = [
     {
-      path: `${BASE}/recherche/`,
+      path: `${BASE}/fr/recherche/`,
       slides: 'Diapositives (PDF)',
       workshop: "Page de l'atelier",
     },
     {
-      path: `${BASE}/en/research/`,
+      path: `${BASE}/research/`,
       slides: 'Slides (PDF)',
       workshop: 'Workshop page',
     },
@@ -122,34 +122,53 @@ test('liens attendus de chaque publication', async ({ page }) => {
     await expect(page.locator('details, pre, button[data-copy-target], [data-copy-status]')).toHaveCount(0);
     await expect(page.locator('article#fp16-mobilenetv3 a', { hasText: /full paper|article complet/i })).toHaveCount(0);
   }
-  // accueil : les deux publications, FP16 (DOI seul) puis VERIFAI (atelier et diapositives)
-  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
-    await page.goto(path);
-    const links = await page.locator('#latest-h ~ div article ul a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(links, path).toEqual([
-      'https://doi.org/10.1002/eng2.71186',
-      'https://www.laser-foundation.org/verifai-2026-provisional-program/#paper-27',
-      `${BASE}/Gamvou_Presentation_Workshop_VERIFAI.pdf`,
-    ]);
-    await expect(page.locator('details, pre, button[data-copy-target]')).toHaveCount(0);
+});
+
+test.describe('accueil', () => {
+  for (const [path, related] of [
+    [`${BASE}/`, `${BASE}/research/`],
+    [`${BASE}/fr/`, `${BASE}/fr/recherche/`],
+  ] as const) {
+    test(`${path} : sans sections projets ni publications, listes à puces comme « domaines connexes »`, async ({ page }) => {
+      const style = (selector: string) =>
+        page.locator(selector).evaluateAll((items) =>
+          items.map((li) => {
+            const item = getComputedStyle(li);
+            const list = getComputedStyle(li.parentElement!);
+            return [item.display, list.listStyleType, list.paddingLeft, item.fontSize, item.color, item.paddingTop].join(' ');
+          }),
+        );
+      await page.goto(related);
+      const reference = new Set(await style('h3 + ul > li'));
+      expect(reference.size).toBe(1);
+      await page.goto(path);
+      await expect(page.locator('#featured-h, #latest-h, main article')).toHaveCount(0);
+      for (const heading of ['#research-h', '#engineering-h']) {
+        const items = await style(`${heading} + ul > li`);
+        expect(items.length).toBeGreaterThan(0);
+        expect(new Set(items), heading).toEqual(reference);
+      }
+      // les liens sous les listes restent sans puce
+      await expect(page.locator('section[aria-labelledby="research-h"] li a, section[aria-labelledby="engineering-h"] li a')).toHaveCount(0);
+    });
   }
 });
 
 test('le schéma du cycle de vie est un jeu de liens accessibles au clavier', async ({ page, isMobile }) => {
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/fr/`);
   const group = page.locator(isMobile ? 'svg.lc-v' : 'svg.lc-h');
   await expect(group).toBeVisible();
   await expect(group.locator('title')).toHaveCount(1);
   await expect(group.locator('desc')).toHaveCount(1);
   const links = group.locator('a');
   await expect(links).toHaveCount(1);
-  await expect(links.nth(0)).toHaveAttribute('href', `${BASE}/recherche/#verifai-2026`);
+  await expect(links.nth(0)).toHaveAttribute('href', `${BASE}/fr/recherche/#verifai-2026`);
   await links.nth(0).focus();
   await expect(links.nth(0)).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/recherche\/#verifai-2026$/);
+  await expect(page).toHaveURL(/\/fr\/recherche\/#verifai-2026$/);
   // la quantification FP16 n'apparaît plus dans le schéma
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/fr/`);
   await expect(page.locator('figure.lc')).not.toContainText(/FP16/i);
 });
 
@@ -174,8 +193,8 @@ test('faits écartés ou à ne pas publier', async ({ page }) => {
 
 test.describe("logos des organismes (page Distinctions)", () => {
   const cases = [
-    { path: `${BASE}/distinctions/`, alts: ["Logo de l'Union africaine", "Logo du Laboratoire d'informatique formelle (LIF), UQAC", 'Logo de VERIFAI 2026'] },
-    { path: `${BASE}/en/awards/`, alts: ['African Union logo', 'Logo of the Formal Computing Laboratory (LIF), UQAC', 'VERIFAI 2026 logo'] },
+    { path: `${BASE}/fr/distinctions/`, alts: ["Logo de l'Union africaine", "Logo du Laboratoire d'informatique formelle (LIF), UQAC", 'Logo de VERIFAI 2026'] },
+    { path: `${BASE}/awards/`, alts: ['African Union logo', 'Logo of the Formal Computing Laboratory (LIF), UQAC', 'VERIFAI 2026 logo'] },
   ];
   for (const c of cases) {
     test(`${c.path} : trois logos, même hauteur, texte alternatif`, async ({ page }) => {
@@ -229,29 +248,27 @@ test.describe("logos des organismes (page Distinctions)", () => {
 test.describe("logos des établissements (page Formation)", () => {
   const cases = [
     {
-      path: `${BASE}/formation/`,
+      path: `${BASE}/fr/formation/`,
       alts: [
         "Logo de l'Université du Québec à Chicoutimi (UQAC)",
         "Logo du PAUSTI, Institut panafricain des sciences fondamentales, de la technologie et de l'innovation",
         "Logo de l'Institut universitaire de technologie (IUT) de Ngaoundéré",
-        "Logo de l'Institut universitaire de technologie (IUT) de Ngaoundéré",
       ],
     },
     {
-      path: `${BASE}/en/education/`,
+      path: `${BASE}/education/`,
       alts: [
         'Logo of the Université du Québec à Chicoutimi (UQAC)',
         'Logo of PAUSTI, Pan African University Institute for Basic Sciences, Technology and Innovation',
-        'Logo of the Institut Universitaire de Technologie (IUT) Ngaoundéré',
         'Logo of the Institut Universitaire de Technologie (IUT) Ngaoundéré',
       ],
     },
   ];
   for (const c of cases) {
-    test(`${c.path} : quatre logos locaux, même hauteur, texte alternatif`, async ({ page }) => {
+    test(`${c.path} : trois logos locaux, même hauteur, texte alternatif`, async ({ page }) => {
       await page.goto(c.path);
       const logos = page.locator('.org-logo img');
-      await expect(logos).toHaveCount(4);
+      await expect(logos).toHaveCount(3);
       expect(await logos.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')))).toEqual(c.alts);
       await logos.evaluateAll(async (imgs) => {
         const all = imgs as HTMLImageElement[];
@@ -275,9 +292,9 @@ test.describe("logos des établissements (page Formation)", () => {
     test(`${c.path} : logo avant le titre, textes alignés`, async ({ page, isMobile }) => {
       await page.goto(c.path);
       const entries = page.locator('article.has-logo');
-      await expect(entries).toHaveCount(4);
+      await expect(entries).toHaveCount(3);
       const xs: number[] = [];
-      for (let n = 0; n < 4; n++) {
+      for (let n = 0; n < 3; n++) {
         const tile = await entries.nth(n).locator('.org-logo').boundingBox();
         const title = await entries.nth(n).locator('h2').boundingBox();
         if (!tile || !title) throw new Error('éléments introuvables');
@@ -295,10 +312,22 @@ test.describe("logos des établissements (page Formation)", () => {
   }
 });
 
+test('formation : le baccalauréat commence en 2018 et le DUT n’apparaît plus', async ({ page }) => {
+  for (const [path, degree, period] of [
+    [`${BASE}/education/`, 'Bachelor in Software Engineering', 'Ngaoundéré, Cameroon · 2018 to 2021'],
+    [`${BASE}/fr/formation/`, 'Baccalauréat en génie logiciel', 'Ngaoundéré, Cameroun · 2018 à 2021'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('article', { hasText: degree })).toContainText(period);
+    await expect(page.locator('main')).not.toContainText(/technical (university )?diploma|diplôme universitaire|DUT/i);
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /technical diploma|DUT/);
+  }
+});
+
 test.describe('pied de page : icônes et liens', () => {
   for (const [path, email] of [
-    [`${BASE}/`, 'Courriel\u00A0: lioneltaklai@gmail.com'],
-    [`${BASE}/en/`, 'Email: lioneltaklai@gmail.com'],
+    [`${BASE}/fr/`, 'Courriel\u00A0: lioneltaklai@gmail.com'],
+    [`${BASE}/`, 'Email: lioneltaklai@gmail.com'],
   ] as const) {
     const labels = [email, 'GitHub', 'LinkedIn', 'Google Scholar'];
     test(`${path} : quatre liens exacts, icônes de même taille masquées aux lecteurs d'écran`, async ({ page }) => {
@@ -327,14 +356,14 @@ test.describe('pied de page : icônes et liens', () => {
 });
 
 test("page Expérience : le logo de l'expérience de pigiste est affiché", async ({ page }) => {
-  await page.goto(`${BASE}/experience/`);
+  await page.goto(`${BASE}/fr/experience/`);
   const entry = page.locator('li', { hasText: 'Pigiste' }).first();
   await expect(entry.locator('img')).toHaveCount(1);
   expect(new URL(await entry.locator('img').evaluate((i) => (i as HTMLImageElement).currentSrc || i.getAttribute('src') || ''), 'http://x').pathname).toMatch(/logements-etudiants/);
 });
 
 test.describe('liens sans soulignement hors de l\'en-tête', () => {
-  for (const path of [`${BASE}/`, `${BASE}/recherche/`, `${BASE}/en/research/`, `${BASE}/projets/norlease/`]) {
+  for (const path of [`${BASE}/`, `${BASE}/fr/`, `${BASE}/research/`, `${BASE}/fr/recherche/`, `${BASE}/fr/projets/norlease/`]) {
     test(`${path} : aucun lien ni élément cliquable souligné dans le contenu et le pied de page`, async ({ page }) => {
       await page.goto(path);
       const bad = await page.evaluate(() => {
@@ -352,7 +381,7 @@ test.describe('liens sans soulignement hors de l\'en-tête', () => {
 });
 
 test.describe('modale du PDF ISO/IEC 23053', () => {
-  for (const path of [`${BASE}/`, `${BASE}/en/`]) {
+  for (const path of [`${BASE}/`, `${BASE}/fr/`]) {
     test(`${path} : ouverture, fermetures, focus et défilement`, async ({ page, request }) => {
       await page.goto(path);
       const link = page.locator('a[data-pdf-open]');
@@ -367,7 +396,7 @@ test.describe('modale du PDF ISO/IEC 23053', () => {
       ]) {
         await link.click();
         await expect(dialog).toBeVisible();
-        await expect(dialog).toContainText(path.endsWith('/en/') ? 'Adapted from ISO/IEC 23053' : "Adapté de l'ISO/IEC 23053");
+        await expect(dialog).toContainText(path.endsWith('/fr/') ? "Adapté de l'ISO/IEC 23053" : 'Adapted from ISO/IEC 23053');
         expect(await overflow()).toBe('hidden');
         await close();
         await expect(dialog).toBeHidden();

@@ -1,8 +1,8 @@
 import { routeUrl, type Locale, type RouteKey } from '../i18n/routes';
 
 /** Page de redirection statique : GitHub Pages ne sait pas émettre de redirection HTTP. */
-export function redirectTo(locale: Locale, key: RouteKey, site: URL | undefined): Response {
-  const path = routeUrl(locale, key);
+export function redirectTo(locale: Locale, key: RouteKey, site: URL | undefined, slug?: string): Response {
+  const path = routeUrl(locale, key, slug);
   const absolute = new URL(path, site).href;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -11,6 +11,7 @@ export function redirectTo(locale: Locale, key: RouteKey, site: URL | undefined)
 <title>Redirecting</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${absolute}">
+<script>location.replace(${JSON.stringify(path)} + location.search + location.hash)</script>
 <meta http-equiv="refresh" content="0; url=${path}">
 </head>
 <body>

@@ -1,6 +1,6 @@
 # Portfolio de Leonel Gamvou Tak-lai
 
-Site personnel bilingue (français à la racine, anglais sous `/en/`) de Leonel Gamvou Tak-lai, étudiant à la maîtrise en informatique à l'UQAC. Il présente ses recherches sur la vérification et la validation des systèmes d'IA, ses projets web en production, son parcours et ses distinctions.
+Site personnel bilingue (anglais à la racine, français sous `/fr/`) de Leonel Gamvou Tak-lai, étudiant à la maîtrise en informatique à l'UQAC. Il présente ses recherches sur la vérification et la validation des systèmes d'IA, ses projets web en production, son parcours et ses distinctions.
 
 Publié sur GitHub Pages : <https://gamvou.github.io/leonelgamvou/>
 
@@ -31,11 +31,11 @@ src/content/        un fichier YAML par entrée et par langue (fr/ et en/), vali
   projects/ experience/ education/ publications/ awards/
   pages/fr.yaml, en.yaml   textes de chaque page (accueil, introductions, titres, descriptions)
 src/data/site.ts    nom, courriel, liens (GitHub, LinkedIn, Scholar), mesure d'audience
-src/i18n/           routes.ts (adresses FR/EN, base, lien actif), ui.ts (libellés de l'interface)
+src/i18n/           routes.ts (adresses EN/FR, langue par défaut, base, lien actif), ui.ts (libellés de l'interface)
 src/layouts/        BaseLayout : <head>, SEO, hreflang, thème, lien d'évitement
 src/components/     en-tête, pied de page, schéma du cycle de vie, publication, projet, portrait
 src/views/          une vue par page, partagée par le français et l'anglais
-src/pages/          fichiers de routes minces (une ligne par langue) et redirections *.html
+src/pages/          fichiers de routes minces (anglais à la racine, français dans fr/) et redirections
 public/             PDF des diapositives (même adresse qu'avant) et og.png
 tests/, scripts/    Playwright, Lighthouse, captures, génération de og.png
 ```
@@ -47,7 +47,7 @@ Les deux versions d'une entrée doivent exister : la compilation échoue si un f
 Dans chaque cas, créer le même nom de fichier dans `fr/` et `en/`. Le schéma refuse les champs inconnus et signale les champs manquants.
 
 - **Bourse ou financement** : `src/content/awards/<langue>/<nom>.yaml` avec `kind: funding`, `order`, `name`, `org`, `program`, `period`, `amount`, `description`. Pour afficher le logo de l'organisme (bourses et formations) : `logo` (clé déclarée dans `src/components/OrgLogo.astro`) et `logoAlt` (texte alternatif dans la langue de la page) ; déposer le fichier officiel dans `src/assets/logos/orgs/` et noter sa source dans `SOURCES.md` du même dossier. Ne jamais redessiner ni recolorer un logo. Pour une communication scientifique, `kind: talk` (champ `publication` : ancre de la publication liée). Pour une attestation, `kind: certification` avec titre, organisme, date et lien de vérification : la section « Attestations et certifications » n'apparaît que si une entrée existe.
-- **Projet** : `src/content/projects/<langue>/<nom>.yaml`. `urlSlug` est le segment d'adresse (il peut différer entre les langues), `featured: true` l'affiche sur l'accueil. `problem` et `contribution` sont obligatoires et s’affichent sur la carte du projet. `decisions[].reason` et `constraints` sont facultatifs et ne s'affichent que s'ils sont remplis. Ne rien inventer : un champ sans fait vérifié se laisse vide.
+- **Projet** : `src/content/projects/<langue>/<nom>.yaml`. `urlSlug` est le segment d'adresse (il peut différer entre les langues). `featured` reste accepté par le schéma mais n'a plus d'effet : l'accueil n'affiche pas de projets. `problem` et `contribution` sont obligatoires et s’affichent sur la carte du projet. `decisions[].reason` et `constraints` sont facultatifs et ne s'affichent que s'ils sont remplis. Ne rien inventer : un champ sans fait vérifié se laisse vide.
 - **Publication** : `src/content/publications/<langue>/<nom>.yaml` avec `anchor`, `date` (AAAA-MM). N'ajouter `doi` et `journal` (volume, numéro) que s'ils sont vérifiés. Les données structurées `ScholarlyArticle` en découlent.
 - **Expérience** : `src/content/experience/<langue>/<nom>.yaml`. `projectSlug` est le nom de fichier d'un projet (sans langue) : il crée le lien vers l'étude de cas. Les logos disponibles sont listés dans `src/components/Logo.astro`.
 - **Formation** : `src/content/education/<langue>/<nom>.yaml`.
@@ -67,9 +67,17 @@ analytics: { provider: 'goatcounter', code: 'leonelgamvou' },
 
 Les tests n'envoient aucune visite au vrai compteur : `tests/fixtures.ts` répond localement, à vide, à toute requête vers `gc.zgo.at` ou `*.goatcounter.com`, et `scripts/lighthouse.mjs` bloque ces adresses. Dans les tests, utiliser `test` et `newContext` de `tests/fixtures.ts` (et non `@playwright/test` ou `browser.newContext()`). `tests/analytics.spec.ts` vérifie la présence unique du script sur chaque page.
 
-## Anciennes adresses
+## Langues et anciennes adresses
 
-`experience.html`, `projects.html`, `education.html` et `publications.html` sont des pages de redirection (balise `meta refresh` et adresse canonique) vers les pages anglaises équivalentes. Le PDF des diapositives conserve son adresse `/leonelgamvou/Gamvou_Presentation_Workshop_VERIFAI.pdf`.
+L'anglais est la langue par défaut, à la racine (`/leonelgamvou/`) ; le français est sous `/leonelgamvou/fr/`. `x-default` pointe vers l'anglais et aucune redirection ne dépend de la langue du navigateur.
+
+Les redirections sont des pages statiques (balise `meta refresh`, adresse canonique et un court script qui conserve l'ancre), exclues du plan du site :
+
+- `experience.html`, `projects.html`, `education.html`, `publications.html` mènent aux pages anglaises ;
+- `/en/...` (ancienne version anglaise) mène à la même page à la racine (`src/pages/[...legacy].astro`) ;
+- les anciennes adresses françaises (`/projets/...`, `/recherche/`, `/formation/`, `/distinctions/`) mènent à `/fr/...`. `/` et `/experience/` sont maintenant des pages anglaises, qui ont priorité.
+
+L'adresse des PDF ne change pas, dont `/leonelgamvou/Gamvou_Presentation_Workshop_VERIFAI.pdf`.
 
 ## Déploiement
 

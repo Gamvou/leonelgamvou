@@ -5,7 +5,7 @@ import logo from '../assets/logo.jpg';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
-import { assetUrl, locales, routeUrl, type Locale, type RouteKey } from '../i18n/routes';
+import { assetUrl, defaultLocale, locales, routeUrl, type Locale, type RouteKey } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import heading600 from '@fontsource/manrope/files/manrope-latin-600-normal.woff2?url';
 import sans400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -45,7 +45,7 @@ const analytics = site.analytics;
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+    <link rel="alternate" hreflang="x-default" href={absolute(routeUrl(defaultLocale, routeKey, slugs?.[defaultLocale]))} />
     <link rel="icon" type="image/png" sizes="64x64" href={icon32.src} />
     <link rel="apple-touch-icon" href={icon180.src} />
     <link rel="sitemap" href={assetUrl('sitemap-index.xml')} />

@@ -27,10 +27,6 @@ home:
       - Développement full-stack
       - Développement d'applications web
       - Architecture logicielle
-  featuredHeading: Projets en production
-  allProjects: Tous les projets
-  latestHeading: Publications
-  allResearch: Toute la recherche
   availabilityHeading: Postes recherchés
   availability:
     - label: Fin de la maîtrise
@@ -84,8 +80,8 @@ research:
   authorsLabel: Auteurs
 education:
   title: Formation
-  description: "Formation de Leonel Gamvou Tak-lai : maîtrise en informatique à l'UQAC, maîtrise en génie informatique au PAUSTI, baccalauréat et DUT à l'IUT de Ngaoundéré."
-  intro: "Deux maîtrises, un baccalauréat et un diplôme universitaire de technologie, en informatique et en génie logiciel."
+  description: "Formation de Leonel Gamvou Tak-lai : maîtrise en informatique à l'UQAC, maîtrise en génie informatique au PAUSTI, baccalauréat à l'IUT de Ngaoundéré."
+  intro: "Deux maîtrises et un baccalauréat, en informatique et en génie logiciel."
   languagesHeading: Langues
   languages:
     - name: Français

@@ -133,10 +133,6 @@ const pages = defineCollection({
             .strict(),
           engineering: z.object({ heading: z.string(), items: z.array(z.string()).min(1) }).strict(),
           researchHeading: z.string(),
-          featuredHeading: z.string(),
-          allProjects: z.string(),
-          latestHeading: z.string(),
-          allResearch: z.string(),
           availabilityHeading: z.string(),
           availability: z.array(z.object({ label: z.string(), value: z.string() }).strict()),
         })

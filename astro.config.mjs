@@ -10,8 +10,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !/\/404\/?$/.test(page) && !/\.html$/.test(page),
-      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-CA', en: 'en-CA' } },
+      // Exclut la page 404 et les redirections des anciennes adresses.
+      filter: (page) => !/\/404\/?$/.test(page) && !/\.html$/.test(page) && !/\/leonelgamvou\/(en|projets|recherche|formation|distinctions)\//.test(page),
+      i18n: { defaultLocale: 'en', locales: { en: 'en-CA', fr: 'fr-CA' } },
     }),
   ],
   vite: { plugins: [tailwindcss()] },
