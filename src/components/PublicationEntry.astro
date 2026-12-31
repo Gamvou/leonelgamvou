@@ -23,7 +23,6 @@ const t = (s: string) => typo(s, locale);
   <p class="mt-2"><span class="sr-only">{authorsLabel} : </span>{p.authors.map((a, i) => <><span class:list={[a === site.name && 'font-semibold']}>{a}</span>{i < p.authors.length - 1 ? ', ' : ''}</>)}</p>
   <p class="mt-1 font-medium">{t(p.venue)}</p>
   <p class="mt-1 text-[0.8125rem] muted">{t(p.status)}</p>
-  <p class="measure mt-3">{t(p.summary)}</p>
   <ul class="mt-1 flex list-none flex-wrap gap-x-6 p-0 text-[0.875rem]">
     {p.doi && <li><a class="inline-flex min-h-11 items-center" href={`https://doi.org/${p.doi}`}>DOI {p.doi}</a></li>}
     {p.links.map((l) => <li><a class="inline-flex min-h-11 items-center" href={l.href}>{l.label}</a></li>)}

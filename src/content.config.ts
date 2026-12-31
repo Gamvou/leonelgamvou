@@ -77,7 +77,6 @@ const publications = defineCollection({
       authors: z.array(z.string()).min(1),
       venue: z.string(),
       status: z.string(),
-      summary: z.string(),
       doi: z.string().optional(),
       slides: z.string().optional(),
       journal: z.object({ name: z.string(), volume: z.string(), issue: z.string() }).strict().optional(),
@@ -141,10 +140,7 @@ const pages = defineCollection({
       experience: pageMeta.extend({ projectLink: z.string() }).strict(),
       research: pageMeta
         .extend({
-          axesHeading: z.string(),
-          interests: z.array(z.object({ title: z.string(), detail: z.string().optional() }).strict()).min(1),
-          relatedHeading: z.string(),
-          axes: z.array(z.string()),
+          interests: z.array(z.object({ title: z.string() }).strict()).min(1),
           publicationsHeading: z.string(),
           authorsLabel: z.string(),
         })
