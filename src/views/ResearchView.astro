@@ -47,25 +47,7 @@ const articles = publications.map((entry) => {
 
 <BaseLayout locale={locale} routeKey="research" title={`${c.title} · Leonel Gamvou Tak-lai`} description={t(c.description)} jsonLd={articles}>
   <PageHeader title={c.title} intro={t(c.intro)} />
-  <section class="wrap pb-6" aria-labelledby="axes">
-    <h2 id="axes">{c.axesHeading}</h2>
-    <ol class="mt-4 grid list-none gap-x-12 p-0 md:grid-cols-2">
-      {
-        c.interests.map((interest, index) => (
-          <li class="rule-top flex gap-3 py-3">
-            <span class="meta pt-0.5" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{t(interest.title)}</h3>
-              {interest.detail && <p class="mt-1 text-[0.875rem] muted">{t(interest.detail)}</p>}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-    <h3 class="mt-5">{c.relatedHeading}</h3>
-    <ul class="measure mt-2 list-disc pl-5">{c.axes.map((axis) => <li>{t(axis)}</li>)}</ul>
-  </section>
-  <section class="wrap rule-top mt-6 pt-8 pb-6" aria-labelledby="pubs">
+  <section class="wrap pb-6" aria-labelledby="pubs">
     <h2 id="pubs">{c.publicationsHeading}</h2>
     <div class="mt-5">
       {publications.map((publication) => <PublicationEntry publication={publication} locale={locale} authorsLabel={c.authorsLabel} />)}

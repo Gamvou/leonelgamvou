@@ -5,8 +5,6 @@ title: "Trustworthy Machine Learning Across the Lifecycle: A Synthesis of Curren
 authors: [Leonel Gamvou Tak-lai, Jonathan Roy, Sylvain Hallé, Fehmi Jaafar]
 venue: "VERIFAI 2026, The interplay between AI and Formal Verification. Villebrumier, France"
 status: Présenté du 8 au 11 mars 2026. Accepté en octobre 2026 après les corrections demandées par les évaluateurs. À paraître dans Springer LNCS.
-summary: >-
-  Nous recensons les méthodes de vérification et de validation appliquées aux systèmes d'IA et nous les situons le long du cycle de vie de l'apprentissage automatique défini par la norme ISO/IEC 23053. Sur 56 articles trouvés, 32 ont été analysés en profondeur. Les travaux se concentrent après l'entraînement et sur la robustesse. Peu d'études portent sur les données et la modélisation, et la vérification formelle appliquée à l'IA reste peu étudiée.
 slides: Gamvou_Presentation_Workshop_VERIFAI.pdf
 links:
   - label: Page de l'atelier

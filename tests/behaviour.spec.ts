@@ -92,6 +92,26 @@ test('lisible et navigable sans JavaScript', async ({ browser }) => {
   await context.close();
 });
 
+test('page Recherche : publications seules, sans intérêts, domaines connexes ni résumés', async ({ page }) => {
+  for (const [path, type] of [
+    [`${BASE}/research/`, /Journal article|Workshop paper/],
+    [`${BASE}/fr/recherche/`, /Article de revue|Communication d'atelier/],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('main h2')).toHaveText(['Publications']);
+    await expect(page.locator('main')).not.toContainText(/Research interests|Intérêts de recherche|Related areas|Domaines connexes/i);
+    await expect(page.locator('main')).not.toContainText(/We measure the effect|We survey the verification|Nous mesurons|Nous passons en revue|Nous recensons/i);
+    const articles = page.locator('main article');
+    await expect(articles).toHaveCount(2);
+    for (let n = 0; n < 2; n++) {
+      // type et année, auteurs, revue ou atelier, statut : quatre paragraphes, aucun résumé
+      await expect(articles.nth(n).locator('p')).toHaveCount(4);
+      await expect(articles.nth(n).locator('h3')).toBeVisible();
+      await expect(articles.nth(n).locator('p').first()).toHaveText(type);
+    }
+  }
+});
+
 test('liens attendus de chaque publication', async ({ page }) => {
   const expected = [
     {
@@ -125,28 +145,22 @@ test('liens attendus de chaque publication', async ({ page }) => {
 });
 
 test.describe('accueil', () => {
-  for (const [path, related] of [
-    [`${BASE}/`, `${BASE}/research/`],
-    [`${BASE}/fr/`, `${BASE}/fr/recherche/`],
-  ] as const) {
-    test(`${path} : sans sections projets ni publications, listes à puces comme « domaines connexes »`, async ({ page }) => {
+  for (const path of [`${BASE}/`, `${BASE}/fr/`]) {
+    test(`${path} : sans sections projets ni publications, listes à puces visibles`, async ({ page }) => {
       const style = (selector: string) =>
         page.locator(selector).evaluateAll((items) =>
           items.map((li) => {
             const item = getComputedStyle(li);
             const list = getComputedStyle(li.parentElement!);
-            return [item.display, list.listStyleType, list.paddingLeft, item.fontSize, item.color, item.paddingTop].join(' ');
+            return [item.display, list.listStyleType, list.paddingLeft, item.fontSize, item.paddingTop, item.color === getComputedStyle(document.body).color].join(' ');
           }),
         );
-      await page.goto(related);
-      const reference = new Set(await style('h3 + ul > li'));
-      expect(reference.size).toBe(1);
       await page.goto(path);
       await expect(page.locator('#featured-h, #latest-h, main article')).toHaveCount(0);
       for (const heading of ['#research-h', '#engineering-h']) {
         const items = await style(`${heading} + ul > li`);
         expect(items.length).toBeGreaterThan(0);
-        expect(new Set(items), heading).toEqual(reference);
+        expect(new Set(items), heading).toEqual(new Set(['list-item disc 20px 15px 0px true']));
       }
       // les liens sous les listes restent sans puce
       await expect(page.locator('section[aria-labelledby="research-h"] li a, section[aria-labelledby="engineering-h"] li a')).toHaveCount(0);
@@ -253,6 +267,7 @@ test.describe("logos des établissements (page Formation)", () => {
         "Logo de l'Université du Québec à Chicoutimi (UQAC)",
         "Logo du PAUSTI, Institut panafricain des sciences fondamentales, de la technologie et de l'innovation",
         "Logo de l'Institut universitaire de technologie (IUT) de Ngaoundéré",
+        "Logo de l'Institut universitaire de technologie (IUT) de Ngaoundéré",
       ],
     },
     {
@@ -261,14 +276,15 @@ test.describe("logos des établissements (page Formation)", () => {
         'Logo of the Université du Québec à Chicoutimi (UQAC)',
         'Logo of PAUSTI, Pan African University Institute for Basic Sciences, Technology and Innovation',
         'Logo of the Institut Universitaire de Technologie (IUT) Ngaoundéré',
+        'Logo of the Institut Universitaire de Technologie (IUT) Ngaoundéré',
       ],
     },
   ];
   for (const c of cases) {
-    test(`${c.path} : trois logos locaux, même hauteur, texte alternatif`, async ({ page }) => {
+    test(`${c.path} : quatre logos locaux, même hauteur, texte alternatif`, async ({ page }) => {
       await page.goto(c.path);
       const logos = page.locator('.org-logo img');
-      await expect(logos).toHaveCount(3);
+      await expect(logos).toHaveCount(4);
       expect(await logos.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')))).toEqual(c.alts);
       await logos.evaluateAll(async (imgs) => {
         const all = imgs as HTMLImageElement[];
@@ -292,9 +308,9 @@ test.describe("logos des établissements (page Formation)", () => {
     test(`${c.path} : logo avant le titre, textes alignés`, async ({ page, isMobile }) => {
       await page.goto(c.path);
       const entries = page.locator('article.has-logo');
-      await expect(entries).toHaveCount(3);
+      await expect(entries).toHaveCount(4);
       const xs: number[] = [];
-      for (let n = 0; n < 3; n++) {
+      for (let n = 0; n < 4; n++) {
         const tile = await entries.nth(n).locator('.org-logo').boundingBox();
         const title = await entries.nth(n).locator('h2').boundingBox();
         if (!tile || !title) throw new Error('éléments introuvables');
@@ -312,15 +328,29 @@ test.describe("logos des établissements (page Formation)", () => {
   }
 });
 
-test('formation : le baccalauréat commence en 2018 et le DUT n’apparaît plus', async ({ page }) => {
-  for (const [path, degree, period] of [
-    [`${BASE}/education/`, 'Bachelor in Software Engineering', 'Ngaoundéré, Cameroon · 2018 to 2021'],
-    [`${BASE}/fr/formation/`, 'Baccalauréat en génie logiciel', 'Ngaoundéré, Cameroun · 2018 à 2021'],
+test('formation : le baccalauréat (2020 à 2021) précède le DUT (2018 à 2020)', async ({ page }) => {
+  const school = 'Institut Universitaire de Technologie (IUT) Ngaoundéré';
+  const ecole = 'Institut universitaire de technologie (IUT) de Ngaoundéré';
+  for (const [path, expected] of [
+    [
+      `${BASE}/education/`,
+      [
+        ['Bachelor in Software Engineering', school, 'Ngaoundéré, Cameroon · 2020 to 2021'],
+        ['Technical University Diploma in Computer Engineering', school, 'Ngaoundéré, Cameroon · 2018 to 2020'],
+      ],
+    ],
+    [
+      `${BASE}/fr/formation/`,
+      [
+        ['Baccalauréat en génie logiciel', ecole, 'Ngaoundéré, Cameroun · 2020 à 2021'],
+        ['Diplôme universitaire de technologie en génie informatique', ecole, 'Ngaoundéré, Cameroun · 2018 à 2020'],
+      ],
+    ],
   ] as const) {
     await page.goto(path);
-    await expect(page.locator('article', { hasText: degree })).toContainText(period);
-    await expect(page.locator('main')).not.toContainText(/technical (university )?diploma|diplôme universitaire|DUT/i);
-    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /technical diploma|DUT/);
+    const entries = page.locator('article.has-logo');
+    await expect(entries).toHaveCount(4);
+    for (const [i, lines] of expected.entries()) await expect(entries.nth(i + 2).locator('h2, p')).toHaveText([...lines]);
   }
 });
 

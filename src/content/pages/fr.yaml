@@ -58,30 +58,20 @@ experience:
   projectLink: Lire l'étude de cas
 research:
   title: Recherche
-  description: "Axes de recherche et publications de Leonel Gamvou Tak-lai : vérification et validation des systèmes d'IA, VERIFAI 2026, Engineering Reports."
+  description: "Publications de Leonel Gamvou Tak-lai : vérification et validation des systèmes d'IA, VERIFAI 2026, Engineering Reports."
   intro: "À l'UQAC, je travaille sur la vérification et la validation (V&V) des systèmes d'IA. La vérification contrôle qu'un système respecte ses exigences, la validation contrôle qu'il répond au besoin réel."
-  axesHeading: Intérêts de recherche
   interests:
     - title: Intelligence artificielle digne de confiance
-      detail: Propriétés de confiance et explicabilité des systèmes d'IA
     - title: Vérification et validation des systèmes d'IA et d'apprentissage automatique
-      detail: Le sujet de ma maîtrise à l'UQAC
     - title: Méthodes formelles
-      detail: Vérification formelle et spécification des exigences des systèmes
     - title: Cycle de vie de l'apprentissage automatique
-      detail: De la collecte des données au déploiement, tel que décrit par la norme ISO/IEC 23053
     - title: Classification d'articles scientifiques à l'aide de LLM
-  relatedHeading: Domaines connexes
-  axes:
-    - Génie logiciel
-    - Méthodes de test logiciel et assurance qualité
-    - Apprentissage profond pour la vision par ordinateur et la détection d'objets
   publicationsHeading: Publications
   authorsLabel: Auteurs
 education:
   title: Formation
-  description: "Formation de Leonel Gamvou Tak-lai : maîtrise en informatique à l'UQAC, maîtrise en génie informatique au PAUSTI, baccalauréat à l'IUT de Ngaoundéré."
-  intro: "Deux maîtrises et un baccalauréat, en informatique et en génie logiciel."
+  description: "Formation de Leonel Gamvou Tak-lai : maîtrise en informatique à l'UQAC, maîtrise en génie informatique au PAUSTI, baccalauréat et DUT à l'IUT de Ngaoundéré."
+  intro: "Deux maîtrises, un baccalauréat et un diplôme universitaire de technologie, en informatique et en génie logiciel."
   languagesHeading: Langues
   languages:
     - name: Français

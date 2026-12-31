@@ -58,30 +58,20 @@ experience:
   projectLink: Read the case study
 research:
   title: Research
-  description: "Research areas and publications of Leonel Gamvou Tak-lai: verification and validation of AI systems, VERIFAI 2026, Engineering Reports."
+  description: "Publications of Leonel Gamvou Tak-lai: verification and validation of AI systems, VERIFAI 2026, Engineering Reports."
   intro: "At UQAC, I work on the verification and validation (V&V) of AI systems. Verification checks that a system meets its requirements, validation checks that it meets the actual need."
-  axesHeading: Research interests
   interests:
     - title: Trustworthy artificial intelligence
-      detail: Trustworthiness properties and explainability of AI systems
     - title: Verification and validation of AI/ML systems
-      detail: The subject of my master's research at UQAC
     - title: Formal methods
-      detail: Formal verification and specification of system requirements
     - title: Machine learning lifecycle
-      detail: From data collection to deployment, as described by ISO/IEC 23053
     - title: LLM-based classification of scientific papers
-  relatedHeading: Related areas
-  axes:
-    - Software engineering
-    - Software testing methods and quality assurance
-    - Deep learning for computer vision and object detection
   publicationsHeading: Publications
   authorsLabel: Authors
 education:
   title: Education
-  description: "Education of Leonel Gamvou Tak-lai: MSc in Computer Science at UQAC, MSc in Computer Engineering at PAUSTI, bachelor's degree at IUT Ngaoundéré."
-  intro: "Two master's degrees and a bachelor's degree, in computer science and software engineering."
+  description: "Education of Leonel Gamvou Tak-lai: MSc in Computer Science at UQAC, MSc in Computer Engineering at PAUSTI, bachelor's degree and technical diploma at IUT Ngaoundéré."
+  intro: "Two master's degrees, a bachelor's degree and a technical university diploma, in computer science and software engineering."
   languagesHeading: Languages
   languages:
     - name: French
