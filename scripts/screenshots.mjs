@@ -5,7 +5,7 @@ import { mkdirSync } from 'node:fs';
 const out = process.argv[2] ?? 'captures';
 const origin = process.argv[3] ?? 'http://127.0.0.1:4321';
 const base = process.argv[4] ?? '/leonelgamvou';
-const pages = (process.argv[5] ?? '/,/projets/,/projets/norlease/,/experience/,/recherche/,/formation/,/distinctions/,/en/,/en/research/').split(',');
+const pages = (process.argv[5] ?? '/,/projects/,/projects/norlease/,/experience/,/research/,/education/,/awards/,/fr/,/fr/recherche/').split(',');
 const sizes = [
   { name: '360', width: 360, height: 780 },
   { name: '768', width: 768, height: 1024 },

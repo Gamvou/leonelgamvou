@@ -7,7 +7,7 @@ import lighthouse from 'lighthouse';
 
 const origin = 'http://127.0.0.1:4322';
 const base = '/leonelgamvou';
-const pages = ['/', '/en/', '/projets/norlease/', '/en/projects/student-housing-platform/', '/recherche/', '/en/research/', '/experience/', '/formation/', '/distinctions/'];
+const pages = ['/', '/fr/', '/fr/projets/norlease/', '/projects/student-housing-platform/', '/fr/recherche/', '/research/', '/experience/', '/fr/formation/', '/fr/distinctions/'];
 const threshold = 0.95;
 const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
 

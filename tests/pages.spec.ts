@@ -65,7 +65,7 @@ for (const p of allPages) {
       const hreflangs = await page.$$eval('link[rel="alternate"][hreflang]', (ls) => ls.map((l) => `${l.getAttribute('hreflang')}=${l.getAttribute('href')}`));
       expect(hreflangs).toContain(`fr=${new URL(p.lang === 'fr' ? p.path : p.other, 'https://gamvou.github.io').href}`);
       expect(hreflangs).toContain(`en=${new URL(p.lang === 'en' ? p.path : p.other, 'https://gamvou.github.io').href}`);
-      expect(hreflangs.some((h) => h.startsWith('x-default='))).toBe(true);
+      expect(hreflangs).toContain(`x-default=${new URL(p.lang === 'en' ? p.path : p.other, 'https://gamvou.github.io').href}`);
       // la page équivalente existe et renvoie vers celle-ci
       const res = await request.get(new URL(p.other, baseURL).href);
       expect(res.status()).toBe(200);
@@ -91,7 +91,7 @@ test('données structurées valides', async ({ page }) => {
   expect(person['@type']).toBe('Person');
   expect(person.name).toBe('Leonel Gamvou Tak-lai');
   expect(person.sameAs.length).toBe(3);
-  await page.goto(`${BASE}/recherche/`);
+  await page.goto(`${BASE}/research/`);
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const types = blocks.map((b) => JSON.parse(b)['@type']);
   expect(types).toEqual(['ScholarlyArticle', 'ScholarlyArticle']);
@@ -101,7 +101,10 @@ test('plan du site avec alternatives de langue', async ({ request }) => {
   const index = await request.get(`${BASE}/sitemap-index.xml`);
   expect(index.status()).toBe(200);
   const sitemap = await (await request.get(`${BASE}/sitemap-0.xml`)).text();
-  expect(sitemap).toContain('https://gamvou.github.io/leonelgamvou/en/research/');
+  expect(sitemap).toContain('https://gamvou.github.io/leonelgamvou/research/');
+  expect(sitemap).toContain('https://gamvou.github.io/leonelgamvou/fr/recherche/');
+  // les redirections des anciennes adresses n'y figurent pas
+  expect(sitemap).not.toMatch(/leonelgamvou\/(en|projets|recherche|formation|distinctions)\//);
   expect(sitemap).toContain('hreflang="en-CA"');
   expect(sitemap).not.toContain('404');
 });
@@ -116,5 +119,6 @@ test('la page 404 est bilingue et non indexée', async ({ page }) => {
   const res = await page.goto(`${BASE}/404.html`);
   expect(res?.status()).toBe(200);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('section[lang="en"]')).toHaveCount(1);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-CA');
+  await expect(page.locator('section[lang="fr"]')).toHaveCount(1);
 });

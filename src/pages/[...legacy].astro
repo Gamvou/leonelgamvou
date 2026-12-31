@@ -1,0 +1,26 @@
+---
+// Anciennes adresses : anglais sous /en/, français à la racine. Chacune redirige vers la nouvelle page.
+import { routeUrl, type Locale, type RouteKey } from '../i18n/routes';
+import { redirectTo } from '../lib/redirect';
+import { inLocale } from '../lib/content';
+
+export async function getStaticPaths() {
+  const keys: RouteKey[] = ['home', 'projects', 'experience', 'research', 'education', 'awards'];
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const rel = (locale: Locale, key: RouteKey, slug?: string) => routeUrl(locale, key, slug).slice(base.length).replace(/^\/+|\/+$/g, '');
+  const targets: { locale: Locale; key: RouteKey; slug?: string }[] = [];
+  for (const locale of ['en', 'fr'] as const) {
+    targets.push(...keys.map((key) => ({ locale, key })));
+    for (const p of await inLocale('projects', locale)) targets.push({ locale, key: 'projects', slug: p.data.urlSlug });
+  }
+  // Une ancienne adresse française désormais occupée par une page anglaise reste à la page anglaise.
+  const taken = new Set(targets.filter((t) => t.locale === 'en').map((t) => rel('en', t.key, t.slug)));
+  return targets.flatMap((t) => {
+    const current = rel(t.locale, t.key, t.slug);
+    const old = t.locale === 'en' ? ['en', current].filter(Boolean).join('/') : current.replace(/^fr(\/|$)/, '');
+    return taken.has(old) ? [] : [{ params: { legacy: old }, props: t }];
+  });
+}
+const { locale, key, slug } = Astro.props;
+return redirectTo(locale, key, Astro.site, slug);
+---

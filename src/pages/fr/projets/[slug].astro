@@ -3,10 +3,10 @@ import ProjectView from '../../../views/ProjectView.astro';
 import { inLocale } from '../../../lib/content';
 
 export async function getStaticPaths() {
-  const projects = await inLocale('projects', 'en');
+  const projects = await inLocale('projects', 'fr');
   return projects.map((project) => ({ params: { slug: project.data.urlSlug }, props: { project } }));
 }
 const { project } = Astro.props;
 ---
 
-<ProjectView locale="en" project={project} />
+<ProjectView locale="fr" project={project} />

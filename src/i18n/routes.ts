@@ -1,13 +1,13 @@
-export const locales = ['fr', 'en'] as const;
+export const locales = ['en', 'fr'] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'fr';
+export const defaultLocale: Locale = 'en';
 
 export type RouteKey = 'home' | 'projects' | 'experience' | 'research' | 'education' | 'awards';
 export const navKeys: Exclude<RouteKey, 'home'>[] = ['projects', 'experience', 'research', 'education', 'awards'];
 
 const segments: Record<Locale, Record<RouteKey, string>> = {
-  fr: { home: '', projects: 'projets', experience: 'experience', research: 'recherche', education: 'formation', awards: 'distinctions' },
-  en: { home: 'en', projects: 'en/projects', experience: 'en/experience', research: 'en/research', education: 'en/education', awards: 'en/awards' },
+  en: { home: '', projects: 'projects', experience: 'experience', research: 'research', education: 'education', awards: 'awards' },
+  fr: { home: 'fr', projects: 'fr/projets', experience: 'fr/experience', research: 'fr/recherche', education: 'fr/formation', awards: 'fr/distinctions' },
 };
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -34,13 +34,13 @@ function relative(pathname: string): string {
 
 export function localeOf(pathname: string): Locale {
   const rel = relative(pathname);
-  return rel === 'en' || rel.startsWith('en/') ? 'en' : 'fr';
+  return rel === 'fr' || rel.startsWith('fr/') ? 'fr' : 'en';
 }
 
 /** Clé du lien actif du menu, calculée à partir de l'URL. */
 export function activeKey(pathname: string): RouteKey | undefined {
   const rel = relative(pathname);
-  if (rel === '' || rel === 'en') return 'home';
+  if (rel === '' || rel === 'fr') return 'home';
   for (const locale of locales) {
     for (const key of navKeys) {
       const seg = segments[locale][key];

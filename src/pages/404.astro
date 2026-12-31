@@ -7,15 +7,15 @@ const fr = (await pageCopy('fr')).notFound;
 const en = (await pageCopy('en')).notFound;
 ---
 
-<BaseLayout locale="fr" routeKey="home" title={`${fr.title} · ${en.title}`} description={fr.message} noindex>
-  <section class="wrap py-16" lang="fr">
-    <h1>{fr.title}</h1>
-    <p class="measure mt-4">{fr.message}</p>
-    <p class="mt-6"><a class="btn btn-solid" href={routeUrl('fr', 'home')}>{fr.back}</a></p>
-  </section>
-  <section class="wrap rule-top py-12" lang="en">
-    <h2>{en.title}</h2>
+<BaseLayout locale="en" routeKey="home" title={`${en.title} · ${fr.title}`} description={en.message} noindex>
+  <section class="wrap py-16" lang="en">
+    <h1>{en.title}</h1>
     <p class="measure mt-4">{en.message}</p>
-    <p class="mt-6"><a class="btn btn-outline" href={routeUrl('en', 'home')}>{en.back}</a></p>
+    <p class="mt-6"><a class="btn btn-solid" href={routeUrl('en', 'home')}>{en.back}</a></p>
+  </section>
+  <section class="wrap rule-top py-12" lang="fr">
+    <h2>{fr.title}</h2>
+    <p class="measure mt-4">{fr.message}</p>
+    <p class="mt-6"><a class="btn btn-outline" href={routeUrl('fr', 'home')}>{fr.back}</a></p>
   </section>
 </BaseLayout>
